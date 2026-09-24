@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="title desc">
+  <title id="title">M and I Dynamic Engineering logo</title>
+  <desc id="desc">Blue construction skyline with white buildings, red windows and a crane</desc>
+  <rect width="240" height="160" rx="8" fill="#123bb0"/>
+  <g fill="#fff">
+    <path d="M30 130V95h28v35H30Zm34 0V75h28v55H64Zm34 0V34h28v96H98Zm34 0V86h28v44h-28Zm34 0V67h28v63h-28Z"/>
+    <path d="M24 130h188v9H24z"/>
+    <path d="M164 64V28h4v36zM164 28h54v4h-54zM206 28h4v54h-4zM180 32v18h4V32zM198 32v18h4V32z"/>
+  </g>
+  <g fill="#e53935"><path d="M38 103h5v7h-5zM47 103h5v7h-5zM38 115h5v7h-5zM47 115h5v7h-5zM72 87h5v7h-5zM81 87h5v7h-5zM72 99h5v7h-5zM81 99h5v7h-5zM106 48h5v7h-5zM115 48h5v7h-5zM106 60h5v7h-5zM115 60h5v7h-5zM174 96h5v7h-5zM183 96h5v7h-5zM174 108h5v7h-5zM183 108h5v7h-5z"/></g>
+</svg>

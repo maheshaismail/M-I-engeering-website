@@ -1,0 +1,18 @@
+<%- include('partials/head', { title: 'Careers - M & I Dynamic Engineering Ltd' }) %>
+<%- include('partials/nav') %>
+
+<main class="container py-5">
+  <h1>Careers</h1>
+  <p>We welcome qualified applicants for various positions. Please submit your application using the form below.</p>
+  <form id="careerForm" enctype="multipart/form-data">
+    <div class="mb-2"><input name="fullname" class="form-control" placeholder="Full name" required></div>
+    <div class="mb-2"><input name="email" type="email" class="form-control" placeholder="Email" required></div>
+    <div class="mb-2"><input name="phone" class="form-control" placeholder="Phone" required></div>
+    <div class="mb-2"><input name="position" class="form-control" placeholder="Position applied for" required></div>
+    <div class="mb-2"><textarea name="cover_letter" class="form-control" rows="4" placeholder="Cover letter"></textarea></div>
+    <div class="mb-2"><label>Upload CV (PDF/DOC/DOCX)</label><input name="cv" type="file" class="form-control" accept=".pdf,.doc,.docx"></div>
+    <button class="btn btn-primary">Submit Application</button>
+  </form>
+</main>
+
+<%- include('partials/footer') %>
