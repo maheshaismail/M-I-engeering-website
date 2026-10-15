@@ -9,6 +9,7 @@ const sanitizeHtml = require('sanitize-html');
 const nodemailer = require('nodemailer');
 const basicAuth = require('express-basic-auth');
 const Database = require('better-sqlite3');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,6 +36,11 @@ const dbPath = process.env.DB_PATH || path.join(__dirname, 'data', 'site.db');
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 const db = new Database(dbPath);
 db.pragma('journal_mode = WAL');
+db.prepare(`CREATE TABLE IF NOT EXISTS admin_credentials (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  password_hash TEXT NOT NULL,
+  password_salt TEXT NOT NULL
+)`).run();
 db.prepare(`CREATE TABLE IF NOT EXISTS inquiries (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   fullname TEXT,
@@ -192,13 +198,56 @@ app.post('/api/careers', upload.single('cv'), (req, res) => {
 // Admin
 const adminUser = process.env.ADMIN_USER || 'admin';
 const adminPass = process.env.ADMIN_PASS || 'changeme';
-app.use('/admin', basicAuth({ users: { [adminUser]: adminPass }, challenge: true }));
+const adminCredentials = db.prepare('SELECT password_hash, password_salt FROM admin_credentials WHERE id = 1');
+const saveAdminPassword = db.prepare('INSERT OR REPLACE INTO admin_credentials (id, password_hash, password_salt) VALUES (1, ?, ?)');
+
+function hashAdminPassword(password, salt) {
+  return crypto.scryptSync(password, salt, 64).toString('hex');
+}
+
+function passwordMatches(password, salt, expectedHash) {
+  const actualHash = Buffer.from(hashAdminPassword(password, salt), 'hex');
+  const storedHash = Buffer.from(expectedHash, 'hex');
+  return actualHash.length === storedHash.length && crypto.timingSafeEqual(actualHash, storedHash);
+}
+
+if (!adminCredentials.get()) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  saveAdminPassword.run(hashAdminPassword(adminPass, salt), salt);
+}
+
+app.use('/admin', basicAuth({
+  authorizer: (username, password) => {
+    const credentials = adminCredentials.get();
+    return username === adminUser && passwordMatches(password, credentials.password_salt, credentials.password_hash);
+  },
+  challenge: true
+}));
 
 app.get('/admin', (req, res) => {
   const inquiries = db.prepare('SELECT * FROM inquiries ORDER BY datetime(created_at) DESC, id DESC LIMIT 200').all();
   const tenders = db.prepare('SELECT * FROM tenders ORDER BY datetime(created_at) DESC, id DESC LIMIT 200').all();
   const applications = db.prepare('SELECT * FROM applications ORDER BY datetime(created_at) DESC, id DESC LIMIT 200').all();
-  res.render('admin', { inquiries, tenders, applications });
+  res.render('admin', { inquiries, tenders, applications, passwordUpdated: req.query.password === 'updated' });
+});
+
+app.post('/admin/password', (req, res) => {
+  const { current_password: currentPassword, new_password: newPassword, confirm_password: confirmPassword } = req.body;
+  const credentials = adminCredentials.get();
+
+  if (!passwordMatches(currentPassword || '', credentials.password_salt, credentials.password_hash)) {
+    return res.status(400).send('Current password is incorrect.');
+  }
+  if (typeof newPassword !== 'string' || newPassword.length < 12) {
+    return res.status(400).send('New password must be at least 12 characters long.');
+  }
+  if (newPassword !== confirmPassword) {
+    return res.status(400).send('New password and confirmation do not match.');
+  }
+
+  const salt = crypto.randomBytes(16).toString('hex');
+  saveAdminPassword.run(hashAdminPassword(newPassword, salt), salt);
+  res.redirect('/admin?password=updated');
 });
 
 app.get('/admin/export/:type', (req, res) => {
