@@ -1,17 +1,77 @@
 <%- include('partials/head', { title: 'Projects - M & I Dynamic Engineering Ltd' }) %>
 <%- include('partials/nav') %>
 
-<main class="container py-5">
-  <h1>Projects & Portfolio</h1>
-  <p>Selected completed projects:</p>
-  <ul>
-    <li>Hill Farm Bagamoyo</li>
-    <li>GSM Beverage Kigamboni</li>
-    <li>Residential House Kigamboni Kibada</li>
-    <li>Mara Nile Misugusugu</li>
-    <li>Serengeti Breweries</li>
-    <li>Ampala Regency Medical Centre</li>
-  </ul>
+<main class="container py-5 projects-page">
+  <header class="projects-heading">
+    <p class="eyebrow">Selected work</p>
+    <h1>Projects & Portfolio</h1>
+    <p class="lead">A closer look at our construction and industrial projects across Tanzania.</p>
+  </header>
+
+  <section class="project-gallery" aria-label="Featured project galleries">
+    <article class="project-card">
+      <div class="project-card-heading">
+        <h2>GSM Beverage Plant</h2>
+        <p>Kigamboni, Dar es Salaam</p>
+      </div>
+      <img src="/images/gsm%20group%20company.png" alt="GSM Beverage Plant project collage showing drainage, flooring and industrial building works" loading="lazy" decoding="async">
+    </article>
+
+    <article class="project-card">
+      <div class="project-card-heading">
+        <h2>Mara Nile Group</h2>
+        <p>Kibaha, Tanzania — construction and structural works</p>
+      </div>
+      <img src="/images/mara%20nile%20kibaha.png" alt="Mara Nile Group project collage showing excavation, foundations and concrete construction" loading="lazy" decoding="async">
+    </article>
+
+    <article class="project-card">
+      <div class="project-card-heading">
+        <h2>Mara Nile Group</h2>
+        <p>Kibaha, Tanzania — industrial facility progress</p>
+      </div>
+      <img src="/images/mara%20nile%20group%20pro.png" alt="Mara Nile Group project collage showing industrial steel framing and building construction" loading="lazy" decoding="async">
+    </article>
+
+    <article class="project-card">
+      <div class="project-card-heading">
+        <h2>Residential House</h2>
+        <p>Dar es Salaam, Tanzania</p>
+      </div>
+      <img src="/images/residental%20dar.png" alt="Residential house project collage showing exterior finishing, landscaping and terrazzo work" loading="lazy" decoding="async">
+    </article>
+
+    <article class="project-card">
+      <div class="project-card-heading">
+        <h2>Tanzimoro Distillery</h2>
+        <p>Morogoro, Tanzania</p>
+      </div>
+      <img src="/images/Tanzimoro%20morogogoro.png" alt="Tanzimoro Distillery project collage showing civil foundations and construction works" loading="lazy" decoding="async">
+    </article>
+
+    <article class="project-card project-card-gallery">
+      <div class="project-card-heading">
+        <h2>Ampala Regency Medical Centre</h2>
+        <p>Construction progress and structural works</p>
+      </div>
+      <div class="project-photo-grid">
+        <img src="/images/ampala%20regency%20(1).jpeg" alt="Ampala Regency construction site with reinforced concrete foundations and steel structure" loading="lazy" decoding="async">
+        <img src="/images/ampala%20regency%20(2).jpeg" alt="Ampala Regency building construction progress on site" loading="lazy" decoding="async">
+        <img src="/images/ampala%20regency%20(3).jpeg" alt="Steel frame and structural construction at Ampala Regency" loading="lazy" decoding="async">
+        <img src="/images/ampala%20regency%20(4).jpeg" alt="Ampala Regency construction with a team member on site" loading="lazy" decoding="async">
+        <img src="/images/ampala%20regency%20(5).jpeg" alt="Reinforcement and foundation works at Ampala Regency" loading="lazy" decoding="async">
+        <img src="/images/ampala%20regency%20(6).jpeg" alt="Industrial structural works at the Ampala Regency project" loading="lazy" decoding="async">
+      </div>
+    </article>
+  </section>
+
+  <section class="other-projects" aria-labelledby="other-projects-heading">
+    <h2 id="other-projects-heading">Other selected projects</h2>
+    <ul class="project-list">
+      <li>Hill Farm, Bagamoyo</li>
+      <li>Serengeti Breweries</li>
+    </ul>
+  </section>
 </main>
 
 <%- include('partials/footer') %>
