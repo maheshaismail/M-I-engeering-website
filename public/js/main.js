@@ -216,3 +216,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+
+/* 3D scene: loaded only after the page is interactive, and skipped on phones,
+   low-memory devices and data-saver mode so the site stays fast there. */
+(function () {
+  var holders = document.querySelectorAll('[data-scene]');
+  if (!holders.length) return;
+  var nav = navigator, conn = nav.connection || {};
+  var weak = window.innerWidth < 820 || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '') ||
+    (nav.deviceMemory && nav.deviceMemory <= 4) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 4) ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (weak) {
+    holders.forEach(function (h) { h.classList.add('is-fallback'); });
+    return;
+  }
+  function load() {
+    var s = document.createElement('script');
+    s.src = '/js/scene.js';
+    s.async = true;
+    document.body.appendChild(s);
+  }
+  function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 400); })(load, { timeout: 2500 }); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+})();

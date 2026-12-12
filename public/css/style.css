@@ -646,3 +646,6 @@ input[type=file]::file-selector-button{margin-right:1rem;padding:.55rem 1rem;bor
 .photo-grid--7 button{aspect-ratio:auto;height:100%;min-height:0}
 .photo-grid--7 button:first-child,.photo-grid--7 button:last-child{grid-column:span 2}
 @media(max-width:1000px){.photo-grid--7 button:first-child{grid-column:span 2}.photo-grid--7 button:last-child{grid-column:span 2}}
+
+/* static backdrop where the 3D scene is skipped (phones, low-power devices) */
+.hero-scene.is-fallback::before,.page-hero__scene.is-fallback::before{opacity:.5;inset:0;border-radius:0}
