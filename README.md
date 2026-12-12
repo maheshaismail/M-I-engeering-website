@@ -42,3 +42,19 @@ npm run build:3d
 ```
 
 Fonts (Inter, Space Grotesk) are self-hosted in `public/fonts/`.
+
+## Deploying (Render, Railway, Fly or any Node host)
+
+Netlify cannot run this app (it needs a long-running Node server, SQLite and file uploads).
+Use a Node host. On Render, create a **Blueprint** from this repo; `render.yaml` sets everything up.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `ADMIN_USER` / `ADMIN_PASS` | Login for `/admin`. **Set a strong `ADMIN_PASS`** (the default is `changeme`). |
+| `DB_PATH` | SQLite file location, on a persistent disk (e.g. `/var/data/site.db`). |
+| `UPLOAD_DIR` | Uploaded CVs and tender documents, on the same disk (e.g. `/var/data/uploads`). |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Optional email notifications. Without them submissions are still saved and visible in `/admin`. |
+
+The home page video (`public/images/20260715_182958.mp4`) is gitignored; upload it to the server separately.

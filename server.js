@@ -84,7 +84,7 @@ db.prepare(`CREATE TABLE IF NOT EXISTS applications (
 )`).run();
 
 // File uploads
-const uploadDir = path.join(__dirname, 'uploads');
+const uploadDir = path.resolve(process.env.UPLOAD_DIR || path.join(__dirname, 'uploads'));
 fs.mkdirSync(uploadDir, { recursive: true });
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, uploadDir),
