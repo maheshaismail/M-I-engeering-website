@@ -2,19 +2,20 @@
 <%- include('partials/nav') %>
 <%
   const cards = [
-    { name: 'GSM Beverage Plant', place: 'Kigamboni, Dar es Salaam', tag: 'Industrial', file: 'gsm%20group%20company.png', alt: 'GSM Beverage Plant project collage showing drainage, flooring and industrial building works' },
-    { name: 'Mara Nile Group', place: 'Kibaha, Tanzania — construction and structural works', tag: 'Structural', file: 'mara%20nile%20kibaha.png', alt: 'Mara Nile Group project collage showing excavation, foundations and concrete construction' },
-    { name: 'Mara Nile Group', place: 'Kibaha, Tanzania — industrial facility progress', tag: 'Industrial', file: 'mara%20nile%20group%20pro.png', alt: 'Mara Nile Group project collage showing industrial steel framing and building construction' },
-    { name: 'Residential House', place: 'Dar es Salaam, Tanzania', tag: 'Building', file: 'residental%20dar.png', alt: 'Residential house project collage showing exterior finishing, landscaping and terrazzo work' },
-    { name: 'Tanzimoro Distillery', place: 'Morogoro, Tanzania', tag: 'Civil', file: 'Tanzimoro%20morogogoro.png', alt: 'Tanzimoro Distillery project collage showing civil foundations and construction works' }
+    { name: 'GSM Beverage Plant', place: 'Kigamboni, Dar es Salaam', tag: 'Industrial', file: 'gsm-group.jpg', alt: 'GSM Beverage Plant project collage showing drainage, flooring and industrial building works' },
+    { name: 'Mara Nile Group', place: 'Kibaha, Tanzania — construction and structural works', tag: 'Structural', file: 'mara-nile-kibaha.jpg', alt: 'Mara Nile Group project collage showing excavation, foundations and concrete construction' },
+    { name: 'Mara Nile Group', place: 'Kibaha, Tanzania — industrial facility progress', tag: 'Industrial', file: 'mara-nile-industrial.jpg', alt: 'Mara Nile Group project collage showing industrial steel framing and building construction' },
+    { name: 'Residential House', place: 'Dar es Salaam, Tanzania', tag: 'Building', file: 'residential-dar.jpg', alt: 'Residential house project collage showing exterior finishing, landscaping and terrazzo work' },
+    { name: 'Tanzimoro Distillery', place: 'Morogoro, Tanzania', tag: 'Civil', file: 'tanzimoro.jpg', alt: 'Tanzimoro Distillery project collage showing civil foundations and construction works' }
   ];
   const ampala = [
-    ['ampala%20regency%20(1).jpeg', 'Ampala Regency construction site with reinforced concrete foundations and steel structure'],
-    ['ampala%20regency%20(2).jpeg', 'Ampala Regency building construction progress on site'],
-    ['ampala%20regency%20(3).jpeg', 'Steel frame and structural construction at Ampala Regency'],
-    ['ampala%20regency%20(4).jpeg', 'Ampala Regency construction with a team member on site'],
-    ['ampala%20regency%20(5).jpeg', 'Reinforcement and foundation works at Ampala Regency'],
-    ['ampala%20regency%20(6).jpeg', 'Industrial structural works at the Ampala Regency project']
+    ['ampala-epoxy-1.jpg', 'Ampala Regency Medical Centre imaging room with first epoxy coat being applied'],
+    ['ampala-epoxy-2.jpg', 'Epoxy flooring in progress around the medical imaging equipment'],
+    ['ampala-epoxy-3.jpg', 'Wide view of the imaging room floor before the final coat'],
+    ['ampala-epoxy-4.jpg', 'Applicator spreading epoxy resin with a trowel in the imaging room'],
+    ['ampala-epoxy-5.jpg', 'Self-levelling epoxy floor drying in the Ampala Regency imaging room'],
+    ['ampala-epoxy-6.jpg', 'Roller application of the epoxy finish coat around steel columns'],
+    ['ampala-epoxy-7.jpg', 'Finished glossy grey epoxy floor in the Ampala Regency imaging room']
   ];
 %>
 
@@ -38,10 +39,10 @@
 
       <div class="reveal is-wide" data-delay="1">
         <article class="project-card">
-          <div class="project-card__body"><small>Medical centre</small><h2>Ampala Regency Medical Centre</h2><p>Construction progress and structural works</p></div>
-          <div class="photo-grid">
+          <div class="project-card__body"><small>Medical centre</small><h2>Ampala Regency Medical Centre</h2><p>Seamless epoxy flooring in the diagnostic imaging suite</p></div>
+          <div class="photo-grid photo-grid--7">
             <% ampala.forEach(a => { %>
-            <button type="button" data-lightbox data-full="/images/<%= a[0] %>" data-caption="Ampala Regency Medical Centre — construction progress" aria-label="Enlarge photo"><img src="/images/<%= a[0] %>" alt="<%= a[1] %>" loading="lazy" decoding="async"></button>
+            <button type="button" data-lightbox data-full="/images/<%= a[0] %>" data-caption="Ampala Regency Medical Centre — epoxy flooring works" aria-label="Enlarge photo"><img src="/images/<%= a[0] %>" alt="<%= a[1] %>" loading="lazy" decoding="async"></button>
             <% }) %>
           </div>
         </article>

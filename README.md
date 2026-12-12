@@ -58,3 +58,6 @@ Required environment variables:
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | Optional email notifications. Without them submissions are still saved and visible in `/admin`. |
 
 The home page video (`public/images/20260715_182958.mp4`) is gitignored; upload it to the server separately.
+
+### Keeping a free Render instance awake
+Free web services sleep after about 15 minutes without traffic and take around a minute to wake. Create a free monitor at uptimerobot.com (HTTP, every 5 minutes) pointing at `https://YOUR-SITE.onrender.com/healthz` to keep it warm. Upgrading to the Starter plan removes sleeping entirely.
