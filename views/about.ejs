@@ -1,25 +1,71 @@
-<%- include('partials/head', { title: 'About Us - M & I Dynamic Engineering Ltd' }) %>
+<%- include('partials/head', { title: 'About Us - M & I Dynamic Engineering Ltd', description: 'M & I Dynamic Engineering Ltd is a Tanzania-based Class VI Civil and Building Contractor registered with the Contractors Registration Board (CRB).' }) %>
 <%- include('partials/nav') %>
 
-<main class="container py-5">
-  <h1>About M & I Dynamic Engineering Ltd</h1>
-  <p>M & I Dynamic Engineering Ltd is a Tanzania-based civil and building construction company registered as a Class VI Civil and Building Contractor by the Contractors Registration Board (CRB). We deliver projects for public and private sector clients with a focus on safety, quality and timely delivery.</p>
+<main id="main">
+<%- include('partials/page-hero', { crumb: 'About', eyebrow: 'Who we are', heading: 'About M & I Dynamic Engineering Ltd', lead: 'A Tanzania-based civil and building contractor focused on safety, quality and timely delivery.', fade: 'page-hero--light-fade' }) %>
 
-  <h3>Vision</h3>
-  <p>To be a leading construction partner in Tanzania, recognised for quality and trust.</p>
+<section class="section section--white">
+  <div class="container">
+    <div class="grid-2">
+      <div class="reveal reveal--left">
+        <p class="eyebrow">Our story</p>
+        <h2 class="section-title">Built on trust, delivered with discipline.</h2>
+        <p class="section-lede">M & I Dynamic Engineering Ltd is a Tanzania-based civil and building construction company registered as a Class VI Civil and Building Contractor by the Contractors Registration Board (CRB). We deliver projects for public and private sector clients with a focus on safety, quality and timely delivery.</p>
+        <div class="section-cta"><a class="btn btn--primary" href="/projects">See our projects <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+      </div>
+      <div class="reveal reveal--right">
+        <div class="frame">
+          <img src="/images/pic1%20(1).jpg" alt="M & I Dynamic Engineering team on a construction site" loading="lazy" decoding="async">
+          <div class="frame__badge"><b>Class VI</b><span>CRB registered contractor</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <h3>Mission</h3>
-  <p>Deliver high-quality civil and building projects through skilled teams, modern equipment and sound management practices.</p>
+<section class="section section--tint">
+  <div class="container">
+    <div class="mv-grid equalize">
+      <div class="reveal" data-delay="1"><article class="mv-card tilt" data-n="01"><div class="pillar__icon"><%- include('partials/icon', { name: 'eye' }) %></div><h3>Vision</h3><p>To be a leading construction partner in Tanzania, recognised for quality and trust.</p></article></div>
+      <div class="reveal" data-delay="2"><article class="mv-card tilt" data-n="02"><div class="pillar__icon"><%- include('partials/icon', { name: 'target' }) %></div><h3>Mission</h3><p>Deliver high-quality civil and building projects through skilled teams, modern equipment and sound management practices.</p></article></div>
+    </div>
+  </div>
+</section>
 
-  <h3>Core Values</h3>
-  <ul>
-    <li>Quality</li>
-    <li>Safety</li>
-    <li>Integrity</li>
-    <li>Professionalism</li>
-    <li>Innovation</li>
-    <li>Teamwork</li>
-  </ul>
+<section class="section section--dark blueprint">
+  <div class="container">
+    <div class="grid-2">
+      <div class="reveal reveal--left">
+        <p class="eyebrow">Core values</p>
+        <h2 class="section-title">Six values. Every project.</h2>
+        <p class="section-lede">The principles that shape how our teams plan, build and hand over &mdash; hover the cube to pause it.</p>
+        <ul class="value-chips">
+          <li>Quality</li><li>Safety</li><li>Integrity</li><li>Professionalism</li><li>Innovation</li><li>Teamwork</li>
+        </ul>
+      </div>
+      <div class="reveal reveal--right">
+        <div class="cube-stage" aria-hidden="true">
+          <div class="cube">
+            <div class="cube__face"><%- include('partials/icon', { name: 'gem' }) %>Quality</div>
+            <div class="cube__face"><%- include('partials/icon', { name: 'shield' }) %>Safety</div>
+            <div class="cube__face"><%- include('partials/icon', { name: 'compass' }) %>Integrity</div>
+            <div class="cube__face"><%- include('partials/icon', { name: 'briefcase' }) %>Professionalism</div>
+            <div class="cube__face"><%- include('partials/icon', { name: 'target' }) %>Innovation</div>
+            <div class="cube__face"><%- include('partials/icon', { name: 'users' }) %>Teamwork</div>
+          </div>
+          <div class="cube-shadow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-band">
+  <div class="container contact-band__inner">
+    <div class="reveal"><h2>Ready to talk about your project?</h2><p>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam &middot; +255 654 200 353</p></div>
+    <div class="contact-band__actions reveal" data-delay="2"><a class="btn btn--primary btn--lg" href="/contact">Contact us <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</section>
 </main>
 
 <%- include('partials/footer') %>

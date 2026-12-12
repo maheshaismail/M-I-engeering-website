@@ -31,6 +31,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
+// Lets the navigation highlight the current page
+app.use((req, res, next) => {
+  res.locals.currentPath = req.path;
+  next();
+});
+
 // DB init
 const dbPath = process.env.DB_PATH || path.join(__dirname, 'data', 'site.db');
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });

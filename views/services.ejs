@@ -1,45 +1,74 @@
-<%- include('partials/head', { title: 'Services - M & I Dynamic Engineering Ltd' }) %>
+<%- include('partials/head', { title: 'Services - M & I Dynamic Engineering Ltd', description: 'Civil works, building works and industrial projects across Tanzania: roads, drainage, bridges, buildings, steelworks and heavy concrete works.' }) %>
 <%- include('partials/nav') %>
 
-<section class="page-hero page-hero-services">
-  <div class="container"><p class="eyebrow">What we deliver</p><h1>Our Services</h1><p class="lead">Practical engineering capability for civil, building and industrial work.</p></div>
-</section>
+<main id="main">
+<%- include('partials/page-hero', { crumb: 'Services', eyebrow: 'What we deliver', heading: 'Our Services', lead: 'Practical engineering capability for civil, building and industrial work.', fade: 'page-hero--light-fade' }) %>
 
-<main class="container py-5">
-  <div class="row">
-    <div class="col-md-4">
-      <h3>Civil Works</h3>
-      <ul>
-        <li>Roads and highways</li>
-        <li>Drainage systems</li>
-        <li>Bridges and culverts</li>
-        <li>Water supply and sanitation</li>
-        <li>Earthworks and site preparation</li>
-      </ul>
-    </div>
-    <div class="col-md-4">
-      <h3>Building Works</h3>
-      <ul>
-        <li>Residential, commercial and institutional buildings</li>
-        <li>Renovation and remodeling</li>
-        <li>Finishing and interior works</li>
-        <li>Terrazzo flooring works</li>
-      </ul>
-    </div>
-    <div class="col-md-4">
-      <h3>Industrial Projects</h3>
-      <ul>
-        <li>Factory and warehouse construction</li>
-        <li>Structural steelworks</li>
-        <li>Industrial facilities and utilities</li>
-        <li>Concrete works for heavy machinery installations</li>
-      </ul>
+<section class="section section--white">
+  <div class="container">
+    <div class="services-grid services-grid--light equalize">
+      <div class="reveal" data-delay="1">
+        <article class="service-card tilt">
+          <span class="service-card__num" aria-hidden="true">01</span>
+          <div class="service-card__icon"><%- include('partials/icon', { name: 'civil' }) %></div>
+          <h3>Civil Works</h3>
+          <p>Infrastructure built to last, from the first earthworks to the final surface.</p>
+          <ul class="service-list">
+            <li>Roads and highways</li><li>Drainage systems</li><li>Bridges and culverts</li><li>Water supply and sanitation</li><li>Earthworks and site preparation</li>
+          </ul>
+        </article>
+      </div>
+      <div class="reveal" data-delay="2">
+        <article class="service-card tilt">
+          <span class="service-card__num" aria-hidden="true">02</span>
+          <div class="service-card__icon"><%- include('partials/icon', { name: 'building' }) %></div>
+          <h3>Building Works</h3>
+          <p>Residential, commercial and institutional buildings, finished with care.</p>
+          <ul class="service-list">
+            <li>Residential, commercial and institutional buildings</li><li>Renovation and remodeling</li><li>Finishing and interior works</li><li>Terrazzo flooring works</li>
+          </ul>
+        </article>
+      </div>
+      <div class="reveal" data-delay="3">
+        <article class="service-card tilt">
+          <span class="service-card__num" aria-hidden="true">03</span>
+          <div class="service-card__icon"><%- include('partials/icon', { name: 'industry' }) %></div>
+          <h3>Industrial Projects</h3>
+          <p>Factories, warehouses and the heavy structures that keep industry running.</p>
+          <ul class="service-list">
+            <li>Factory and warehouse construction</li><li>Structural steelworks</li><li>Industrial facilities and utilities</li><li>Concrete works for heavy machinery installations</li>
+          </ul>
+        </article>
+      </div>
     </div>
   </div>
-  <section class="equipment-feature mt-5">
-    <div><p class="eyebrow">Ready for the site</p><h2>Equipment that keeps projects moving.</h2><p>Our teams work with modern, dependable equipment to support safe and efficient delivery from preparation to completion.</p><ul class="equipment-list"><li>Telehandler</li><li>Hoist</li><li>Backhoe</li><li>Smooth wheel compactor</li><li>Excavator</li></ul><a class="text-link" href="/equipment">Explore our equipment <span aria-hidden="true">&rarr;</span></a></div>
-    <img class="corporate-image" src="/images/equpment 2.jpg" alt="Heavy equipment and site construction work">
-  </section>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="split-feature">
+      <div class="reveal reveal--left">
+        <p class="eyebrow">Ready for the site</p>
+        <h2 class="section-title">Equipment that keeps projects moving.</h2>
+        <p>Our teams work with modern, dependable equipment to support safe and efficient delivery from preparation to completion.</p>
+        <ul class="value-chips value-chips--light">
+          <li>Telehandler</li><li>Hoist</li><li>Backhoe</li><li>Smooth wheel compactor</li><li>Excavator</li>
+        </ul>
+        <div class="section-cta"><a class="text-link" href="/equipment">Explore our equipment <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+      </div>
+      <div class="split-feature__media reveal reveal--right">
+        <div class="frame"><img src="/images/equipment-web.jpg" alt="Heavy equipment and site construction work" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-band">
+  <div class="container contact-band__inner">
+    <div class="reveal"><h2>Need a quote for your project?</h2><p>Tell us what you&rsquo;re planning and we&rsquo;ll get back to you.</p></div>
+    <div class="contact-band__actions reveal" data-delay="2"><a class="btn btn--primary btn--lg" href="/contact">Request a Quote <span class="btn__arrow" aria-hidden="true">&rarr;</span></a><a class="btn btn--ghost btn--lg" href="/tender">Submit a Tender</a></div>
+  </div>
+</section>
 </main>
 
 <%- include('partials/footer') %>

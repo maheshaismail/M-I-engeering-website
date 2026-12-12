@@ -1,9 +1,16 @@
-<%- include('partials/head', { title: 'Privacy Notice - M & I Dynamic Engineering Ltd' }) %>
+<%- include('partials/head', { title: 'Privacy Notice - M & I Dynamic Engineering Ltd', description: 'How M & I Dynamic Engineering Ltd handles personal data submitted through its website forms.' }) %>
 <%- include('partials/nav') %>
 
-<main class="container py-5">
-  <h1>Privacy Notice</h1>
-  <p>We collect personal data submitted through forms for the purpose of responding to inquiries, processing tenders and applications. Data is stored securely and access is limited to authorised personnel. Contact us at midynamicengineeringltd@gmail.com for data requests.</p>
+<main id="main">
+<%- include('partials/page-hero', { crumb: 'Privacy', eyebrow: 'Your data', heading: 'Privacy Notice', lead: 'How we handle the information you send us.', fade: 'page-hero--light-fade' }) %>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="prose reveal">
+      <p>We collect personal data submitted through forms for the purpose of responding to inquiries, processing tenders and applications. Data is stored securely and access is limited to authorised personnel. Contact us at <a href="mailto:midynamicengineeringltd@gmail.com">midynamicengineeringltd@gmail.com</a> for data requests.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <%- include('partials/footer') %>

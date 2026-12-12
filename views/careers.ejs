@@ -1,18 +1,38 @@
-<%- include('partials/head', { title: 'Careers - M & I Dynamic Engineering Ltd' }) %>
+<%- include('partials/head', { title: 'Careers - M & I Dynamic Engineering Ltd', description: 'Apply to join M & I Dynamic Engineering Ltd. We welcome qualified applicants for various positions.' }) %>
 <%- include('partials/nav') %>
 
-<main class="container py-5">
-  <h1>Careers</h1>
-  <p>We welcome qualified applicants for various positions. Please submit your application using the form below.</p>
-  <form id="careerForm" enctype="multipart/form-data">
-    <div class="mb-2"><input name="fullname" class="form-control" placeholder="Full name" required></div>
-    <div class="mb-2"><input name="email" type="email" class="form-control" placeholder="Email" required></div>
-    <div class="mb-2"><input name="phone" class="form-control" placeholder="Phone" required></div>
-    <div class="mb-2"><input name="position" class="form-control" placeholder="Position applied for" required></div>
-    <div class="mb-2"><textarea name="cover_letter" class="form-control" rows="4" placeholder="Cover letter"></textarea></div>
-    <div class="mb-2"><label>Upload CV (PDF/DOC/DOCX)</label><input name="cv" type="file" class="form-control" accept=".pdf,.doc,.docx"></div>
-    <button class="btn btn-primary">Submit Application</button>
-  </form>
+<main id="main">
+<%- include('partials/page-hero', { crumb: 'Careers', eyebrow: 'Work with us', heading: 'Careers', lead: 'We welcome qualified applicants for various positions. Please submit your application using the form below.', fade: 'page-hero--light-fade' }) %>
+
+<section class="section section--white">
+  <div class="container form-layout">
+    <aside class="form-aside reveal reveal--left">
+      <p class="eyebrow">Join the team</p>
+      <h2>Bring your expertise to our next project.</h2>
+      <p>We welcome skilled people who care about craftsmanship, collaboration and responsible delivery.</p>
+      <ul class="aside-list">
+        <li><b>01</b><span><strong>Engineers &amp; supervisors</strong>Design coordination, technical supervision and on-site management.</span></li>
+        <li><b>02</b><span><strong>Procurement, logistics &amp; HSE</strong>Materials, equipment sourcing and safety compliance.</span></li>
+        <li><b>03</b><span><strong>Skilled workforce</strong>Masons, carpenters, welders and machine operators.</span></li>
+      </ul>
+    </aside>
+
+    <div class="form-card reveal reveal--right">
+      <h2>Application form</h2>
+      <form id="careerForm" enctype="multipart/form-data">
+        <div class="form-grid">
+          <div class="form-field"><label for="c-fullname">Full name</label><input id="c-fullname" name="fullname" class="form-control" placeholder="Your full name" autocomplete="name" required></div>
+          <div class="form-field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" class="form-control" placeholder="you@email.com" autocomplete="email" required></div>
+          <div class="form-field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" class="form-control" placeholder="+255 ..." autocomplete="tel" required></div>
+          <div class="form-field"><label for="c-position">Position applied for</label><input id="c-position" name="position" class="form-control" placeholder="e.g. Site Supervisor" required></div>
+          <div class="form-field form-field--wide"><label for="c-cover">Cover letter</label><textarea id="c-cover" name="cover_letter" class="form-control" rows="5" placeholder="Tell us about yourself and your experience"></textarea></div>
+          <div class="form-field form-field--wide"><label for="c-cv">Upload CV (PDF/DOC/DOCX)</label><input id="c-cv" name="cv" type="file" class="form-control" accept=".pdf,.doc,.docx"></div>
+        </div>
+        <div class="form-actions"><button class="btn btn--primary btn--lg" type="submit">Submit Application <span class="btn__arrow" aria-hidden="true">&rarr;</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
+      </form>
+    </div>
+  </div>
+</section>
 </main>
 
 <%- include('partials/footer') %>

@@ -1,18 +1,54 @@
-<%- include('partials/head', { title: 'Equipment - M & I Dynamic Engineering Ltd' }) %>
+<%- include('partials/head', { title: 'Equipment - M & I Dynamic Engineering Ltd', description: 'Modern construction equipment for safe and efficient project delivery: telehandler, hoist, backhoe, excavator, compactors and more.' }) %>
 <%- include('partials/nav') %>
+<%
+  const items = [
+    { icon: 'telehandler', name: 'Telehandler', tag: 'Lifting' },
+    { icon: 'hoist', name: 'Hoist', tag: 'Lifting' },
+    { icon: 'drill', name: 'Electric hand drill', tag: 'Power tool' },
+    { icon: 'compactor', name: 'Manual hand compactor', tag: 'Compaction' },
+    { icon: 'backhoe', name: 'Backhoe', tag: 'Earthmoving' },
+    { icon: 'roller', name: 'Smooth wheel compactor', tag: 'Compaction' },
+    { icon: 'excavator', name: 'Excavator', tag: 'Earthmoving' }
+  ];
+%>
 
-<main class="container py-5">
-  <h1>Equipment & Resources</h1>
-  <p>We maintain modern equipment to ensure safe and efficient project delivery.</p>
-  <ul>
-    <li>Telehandler</li>
-    <li>Hoist</li>
-    <li>Electric hand drill</li>
-    <li>Manual hand compactor</li>
-    <li>Backhoe</li>
-    <li>Smooth wheel compactor</li>
-    <li>Excavator</li>
-  </ul>
+<main id="main">
+<%- include('partials/page-hero', { crumb: 'Equipment', eyebrow: 'Ready for the site', heading: 'Equipment & Resources', lead: 'We maintain modern equipment to ensure safe and efficient project delivery.', fade: 'page-hero--light-fade' }) %>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="equip-grid equalize">
+      <% items.forEach((it, i) => { %>
+      <div class="reveal" data-delay="<%= (i % 4) + 1 %>">
+        <article class="equip-card tilt" data-tilt="9">
+          <div class="equip-card__icon"><%- include('partials/icon', { name: it.icon }) %></div>
+          <h3><%= it.name %><small><%= it.tag %></small></h3>
+        </article>
+      </div>
+      <% }) %>
+      <div class="reveal" data-delay="4">
+        <article class="equip-card equip-card--cta tilt" data-tilt="9">
+          <div><h3>Equipment-backed delivery</h3><p>Planning a project? Let&rsquo;s talk.</p></div>
+          <a class="text-link" href="/contact">Request a quote <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="split-feature">
+      <div class="split-feature__media reveal reveal--left"><img src="/images/service.JPG.jpeg" alt="Excavator working on an earthworks site" loading="lazy" decoding="async"></div>
+      <div class="reveal reveal--right">
+        <p class="eyebrow">On site</p>
+        <h2 class="section-title">The right machine for every stage.</h2>
+        <p>From earthworks and compaction to lifting and finishing, our equipment supports safe and efficient delivery from preparation to completion.</p>
+        <a class="text-link" href="/services">See our services <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <%- include('partials/footer') %>

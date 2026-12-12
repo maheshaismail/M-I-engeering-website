@@ -1,14 +1,32 @@
-<header class="site-header">
-  <nav class="navbar navbar-expand-lg site-navbar">
-    <div class="container">
-      <a class="navbar-brand text-white fw-bold" href="/"><img src="/images/company-logo.svg" alt="M & I Dynamic Engineering logo"><span>M & I Dynamic Engineering</span></a>
-      <div class="navbar-collapse" id="navmenu">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link text-white" href="/">Home</a></li>
-          <li class="nav-item"><a class="nav-link text-white" href="/services">Services</a></li>
-          <li class="nav-item"><a class="nav-link text-white" href="/team">Team</a></li>
-        </ul>
-      </div>
+<%
+  const here = (locals.currentPath || '/').replace(/\/+$/, '') || '/';
+  const links = [
+    { href: '/', label: 'Home', mobileOnly: true },
+    { href: '/about', label: 'About' },
+    { href: '/services', label: 'Services' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/equipment', label: 'Equipment', mobileOnly: true },
+    { href: '/team', label: 'Team' },
+    { href: '/careers', label: 'Careers' },
+    { href: '/tender', label: 'Tender' }
+  ];
+%>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="nav__brand" href="/" aria-label="M & I Dynamic Engineering Ltd - home">
+      <img src="/images/company-logo.svg" alt="" width="46" height="46">
+      <span>M & I Dynamic<small>Engineering Ltd</small></span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <div class="nav__panel" id="navPanel">
+      <ul class="nav__links">
+        <% links.forEach(l => { %>
+          <li<% if (l.mobileOnly) { %> class="nav__only-mobile"<% } %>><a class="nav__link<%= here === l.href ? ' is-active' : '' %>" href="<%= l.href %>"<%- here === l.href ? ' aria-current="page"' : '' %>><%= l.label %></a></li>
+        <% }) %>
+      </ul>
+      <div class="nav__cta"><a class="btn btn--primary" href="/contact">Request a Quote <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
     </div>
-  </nav>
+  </div>
 </header>

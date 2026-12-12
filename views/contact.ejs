@@ -1,36 +1,47 @@
-<%- include('partials/head', { title: 'Contact - M & I Dynamic Engineering Ltd' }) %>
+<%- include('partials/head', { title: 'Contact - M & I Dynamic Engineering Ltd', description: 'Contact M & I Dynamic Engineering Ltd - Hugo House, Plot No. 22, Kinondoni, Dar es Salaam. Request a quote or send an inquiry.' }) %>
 <%- include('partials/nav') %>
 
-<main class="container py-5">
-  <h1>Contact Us</h1>
-  <div class="row">
-    <div class="col-md-6">
-      <h5>Office</h5>
-      <p>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam, Tanzania</p>
-      <p>Phone: +255 654 200 353 / +255 692 491 993<br>Email: <a href="mailto:midynamicengineeringltd@gmail.com">midynamicengineeringltd@gmail.com</a></p>
-      <h5>Send a message</h5>
-      <form id="inquiryForm">
-        <div class="mb-2"><input name="fullname" class="form-control" placeholder="Full name" required></div>
-        <div class="mb-2"><input name="company" class="form-control" placeholder="Company name"></div>
-        <div class="mb-2"><input name="phone" class="form-control" placeholder="Phone number" required></div>
-        <div class="mb-2"><input name="email" type="email" class="form-control" placeholder="Email" required></div>
-        <div class="mb-2"><input name="service" class="form-control" placeholder="Service required"></div>
-        <div class="mb-2"><input name="location" class="form-control" placeholder="Project location"></div>
-        <div class="mb-2"><input name="budget" class="form-control" placeholder="Optional budget"></div>
-        <div class="mb-2"><textarea name="message" class="form-control" rows="4" placeholder="Message"></textarea></div>
-        <button class="btn btn-primary">Send Inquiry</button>
-      </form>
+<main id="main">
+<%- include('partials/page-hero', { crumb: 'Contact', eyebrow: 'Start a conversation', heading: 'Contact Us', lead: 'Tell us about your project and our team will get back to you.', fade: 'page-hero--light-fade' }) %>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="contact-cards">
+      <div class="info-card reveal" data-delay="1"><i><%- include('partials/icon', { name: 'pin' }) %></i><div><strong>Office</strong><span>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam, Tanzania</span></div></div>
+      <div class="info-card reveal" data-delay="2"><i><%- include('partials/icon', { name: 'phone' }) %></i><div><strong>Phone</strong><a href="tel:+255654200353">+255 654 200 353</a><a href="tel:+255692491993">+255 692 491 993</a></div></div>
+      <div class="info-card reveal" data-delay="3"><i><%- include('partials/icon', { name: 'mail' }) %></i><div><strong>Email</strong><a href="mailto:midynamicengineeringltd@gmail.com">midynamicengineeringltd@gmail.com</a></div></div>
     </div>
-    <div class="col-md-6">
-      <h5>Map</h5>
-      <div class="map-frame map-preview" role="img" aria-label="Map preview of the M & I Dynamic Engineering office area">
-        <div class="map-canvas"><img src="/images/map-tile-1.png" alt=""><img src="/images/map-tile-2.png" alt=""><img src="/images/map-tile-3.png" alt=""><img src="/images/map-tile-4.png" alt=""><img src="/images/map-tile-5.png" alt=""><img src="/images/map-tile-6.png" alt=""><span class="map-pin" aria-hidden="true"></span></div>
-        <div class="map-controls" aria-label="Map zoom controls"><button type="button" class="map-zoom-in" aria-label="Zoom in">+</button><button type="button" class="map-zoom-out" aria-label="Zoom out">&minus;</button></div><a class="map-live-badge" href="https://maps.app.goo.gl/Gdh5UMEDjpBi2ey16?g_st=aw" target="_blank" rel="noopener">Open live Google Map <span aria-hidden="true">&nearr;</span></a>
+
+    <div class="contact-grid">
+      <div class="form-card reveal reveal--left">
+        <h2>Send a message</h2>
+        <form id="inquiryForm">
+          <div class="form-grid">
+            <div class="form-field"><label for="q-fullname">Full name</label><input id="q-fullname" name="fullname" class="form-control" placeholder="Your full name" autocomplete="name" required></div>
+            <div class="form-field"><label for="q-company">Company name</label><input id="q-company" name="company" class="form-control" placeholder="Company name" autocomplete="organization"></div>
+            <div class="form-field"><label for="q-phone">Phone number</label><input id="q-phone" name="phone" class="form-control" placeholder="+255 ..." autocomplete="tel" required></div>
+            <div class="form-field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" class="form-control" placeholder="you@company.com" autocomplete="email" required></div>
+            <div class="form-field"><label for="q-service">Service required</label><input id="q-service" name="service" class="form-control" placeholder="e.g. Building works"></div>
+            <div class="form-field"><label for="q-location">Project location</label><input id="q-location" name="location" class="form-control" placeholder="City / area"></div>
+            <div class="form-field form-field--wide"><label for="q-budget">Budget (optional)</label><input id="q-budget" name="budget" class="form-control" placeholder="Optional budget"></div>
+            <div class="form-field form-field--wide"><label for="q-message">Message</label><textarea id="q-message" name="message" class="form-control" rows="5" placeholder="Tell us about your project"></textarea></div>
+          </div>
+          <div class="form-actions"><button class="btn btn--primary btn--lg" type="submit">Send Inquiry <span class="btn__arrow" aria-hidden="true">&rarr;</span></button><p class="form-status" role="status" aria-live="polite"></p></div>
+        </form>
       </div>
-      <div class="map-location"><strong>M & I Dynamic Engineering Ltd</strong><span>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam</span></div>
-      <a class="map-link map-live-link" href="https://maps.app.goo.gl/Gdh5UMEDjpBi2ey16?g_st=aw" target="_blank" rel="noopener">Open live Google Map <span aria-hidden="true">&rarr;</span></a>
+
+      <div class="reveal reveal--right">
+        <div class="map-frame map-preview" role="img" aria-label="Map preview of the M & I Dynamic Engineering office area">
+          <div class="map-canvas"><img src="/images/map-tile-1.png" alt=""><img src="/images/map-tile-2.png" alt=""><img src="/images/map-tile-3.png" alt=""><img src="/images/map-tile-4.png" alt=""><img src="/images/map-tile-5.png" alt=""><img src="/images/map-tile-6.png" alt=""><span class="map-pin" aria-hidden="true"></span></div>
+          <div class="map-controls" aria-label="Map zoom controls"><button type="button" class="map-zoom-in" aria-label="Zoom in">+</button><button type="button" class="map-zoom-out" aria-label="Zoom out">&minus;</button></div>
+          <a class="map-live-badge" href="https://maps.app.goo.gl/Gdh5UMEDjpBi2ey16?g_st=aw" target="_blank" rel="noopener">Open live Google Map <span aria-hidden="true">&nearr;</span></a>
+        </div>
+        <div class="map-location"><strong>M & I Dynamic Engineering Ltd</strong><span>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam</span></div>
+        <a class="map-link map-live-link" href="https://maps.app.goo.gl/Gdh5UMEDjpBi2ey16?g_st=aw" target="_blank" rel="noopener">Open live Google Map <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
   </div>
+</section>
 </main>
 
 <%- include('partials/footer') %>

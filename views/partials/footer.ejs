@@ -1,23 +1,47 @@
-  <footer class="site-footer text-white py-5 mt-5">
+  <footer class="site-footer">
     <div class="container">
-      <div class="row">
-        <div class="col-md-6">
-          <h5>M & I Dynamic Engineering Ltd</h5>
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="/"><img src="/images/company-logo.svg" alt="" width="48" height="48"><span>M & I Dynamic<br>Engineering Ltd</span></a>
+          <p>Registered Class VI Civil &amp; Building Contractor (CRB), serving public and private sector clients across Tanzania.</p>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about">About us</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/team">Our team</a></li>
+            <li><a href="/careers">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Work with us</h4>
+          <ul>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/equipment">Equipment</a></li>
+            <li><a href="/tender">Submit a tender</a></li>
+            <li><a href="/contact">Request a quote</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
           <p>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam, Tanzania</p>
-          <p>Phone: +255 654 200 353 / +255 692 491 993<br>Email: <a href="mailto:midynamicengineeringltd@gmail.com" class="text-white">midynamicengineeringltd@gmail.com</a></p>
+          <p><a href="tel:+255654200353">+255 654 200 353</a><br><a href="tel:+255692491993">+255 692 491 993</a></p>
+          <p><a href="mailto:midynamicengineeringltd@gmail.com">midynamicengineeringltd@gmail.com</a></p>
         </div>
-        <div class="col-md-6 text-md-end">
-          <p>Registered Class VI Civil & Building Contractor (CRB)</p>
-          <p><a href="/privacy" class="text-white">Privacy Notice</a></p>
-        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <%= new Date().getFullYear() %> M &amp; I Dynamic Engineering Ltd. All rights reserved.</span>
+        <a href="/privacy">Privacy Notice</a>
       </div>
     </div>
   </footer>
 
   <a href="https://wa.me/255654200353?text=Hello%20M%20%26%20I%20Dynamic%20Engineering%20Ltd,%20I%20would%20like%20to%20inquire%20about%20your%20construction%20services." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with M & I Dynamic Engineering on WhatsApp" title="Chat on WhatsApp">
-    <img src="/images/whatsapp-white.svg" alt="WhatsApp" />
+    <img src="/images/whatsapp-white.svg" alt="" />
   </a>
 
   <script src="/js/main.js"></script>
-  </body>
+  <% if (locals.scene !== false) { %><script src="/js/scene.js" defer></script><% } %>
+</body>
 </html>

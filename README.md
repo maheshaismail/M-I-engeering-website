@@ -29,3 +29,16 @@ Endpoints:
 Files are stored in `uploads/` and data in `data/site.db` (SQLite).
 
 Replace the local artwork under `public/images` with supplied company photos, logo and certificates when available.
+
+## 3D scene (redesign)
+
+The animated 3D construction scene lives in `src/scene.js` (three.js) and is bundled to `public/js/scene.js`
+because the site's Content-Security-Policy only allows scripts from `'self'`.
+After editing `src/scene.js`, rebuild with:
+
+```
+npm install
+npm run build:3d
+```
+
+Fonts (Inter, Space Grotesk) are self-hosted in `public/fonts/`.

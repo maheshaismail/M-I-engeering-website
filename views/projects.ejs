@@ -1,77 +1,81 @@
-<%- include('partials/head', { title: 'Projects - M & I Dynamic Engineering Ltd' }) %>
+<%- include('partials/head', { title: 'Projects - M & I Dynamic Engineering Ltd', description: 'Selected construction and industrial projects by M & I Dynamic Engineering Ltd across Tanzania.' }) %>
 <%- include('partials/nav') %>
+<%
+  const cards = [
+    { name: 'GSM Beverage Plant', place: 'Kigamboni, Dar es Salaam', tag: 'Industrial', file: 'gsm%20group%20company.png', alt: 'GSM Beverage Plant project collage showing drainage, flooring and industrial building works' },
+    { name: 'Mara Nile Group', place: 'Kibaha, Tanzania — construction and structural works', tag: 'Structural', file: 'mara%20nile%20kibaha.png', alt: 'Mara Nile Group project collage showing excavation, foundations and concrete construction' },
+    { name: 'Mara Nile Group', place: 'Kibaha, Tanzania — industrial facility progress', tag: 'Industrial', file: 'mara%20nile%20group%20pro.png', alt: 'Mara Nile Group project collage showing industrial steel framing and building construction' },
+    { name: 'Residential House', place: 'Dar es Salaam, Tanzania', tag: 'Building', file: 'residental%20dar.png', alt: 'Residential house project collage showing exterior finishing, landscaping and terrazzo work' },
+    { name: 'Tanzimoro Distillery', place: 'Morogoro, Tanzania', tag: 'Civil', file: 'Tanzimoro%20morogogoro.png', alt: 'Tanzimoro Distillery project collage showing civil foundations and construction works' }
+  ];
+  const ampala = [
+    ['ampala%20regency%20(1).jpeg', 'Ampala Regency construction site with reinforced concrete foundations and steel structure'],
+    ['ampala%20regency%20(2).jpeg', 'Ampala Regency building construction progress on site'],
+    ['ampala%20regency%20(3).jpeg', 'Steel frame and structural construction at Ampala Regency'],
+    ['ampala%20regency%20(4).jpeg', 'Ampala Regency construction with a team member on site'],
+    ['ampala%20regency%20(5).jpeg', 'Reinforcement and foundation works at Ampala Regency'],
+    ['ampala%20regency%20(6).jpeg', 'Industrial structural works at the Ampala Regency project']
+  ];
+%>
 
-<main class="container py-5 projects-page">
-  <header class="projects-heading">
-    <p class="eyebrow">Selected work</p>
-    <h1>Projects & Portfolio</h1>
-    <p class="lead">A closer look at our construction and industrial projects across Tanzania.</p>
-  </header>
+<main id="main">
+<%- include('partials/page-hero', { crumb: 'Projects', eyebrow: 'Selected work', heading: 'Projects & Portfolio', lead: 'A closer look at our construction and industrial projects across Tanzania.' }) %>
 
-  <section class="project-gallery" aria-label="Featured project galleries">
-    <article class="project-card">
-      <div class="project-card-heading">
-        <h2>GSM Beverage Plant</h2>
-        <p>Kigamboni, Dar es Salaam</p>
+<section class="section section--tint">
+  <div class="container">
+    <div class="project-grid equalize" aria-label="Featured project galleries">
+      <% cards.forEach((c, i) => { %>
+      <div class="reveal" data-delay="<%= (i % 3) + 1 %>">
+        <article class="project-card tilt" data-tilt="5">
+          <button class="project-card__media" type="button" data-lightbox data-full="/images/<%= c.file %>" data-caption="<%= c.name %> — <%= c.place %>" aria-label="Enlarge photos of <%= c.name %>">
+            <img src="/images/<%= c.file %>" alt="<%= c.alt %>" loading="lazy" decoding="async">
+            <span class="project-card__zoom"><%- include('partials/icon', { name: 'zoom' }) %></span>
+          </button>
+          <div class="project-card__body"><small><%= c.tag %></small><h2><%= c.name %></h2><p><%= c.place %></p></div>
+        </article>
       </div>
-      <img src="/images/gsm%20group%20company.png" alt="GSM Beverage Plant project collage showing drainage, flooring and industrial building works" loading="lazy" decoding="async">
-    </article>
+      <% }) %>
 
-    <article class="project-card">
-      <div class="project-card-heading">
-        <h2>Mara Nile Group</h2>
-        <p>Kibaha, Tanzania — construction and structural works</p>
+      <div class="reveal is-wide" data-delay="1">
+        <article class="project-card">
+          <div class="project-card__body"><small>Medical centre</small><h2>Ampala Regency Medical Centre</h2><p>Construction progress and structural works</p></div>
+          <div class="photo-grid">
+            <% ampala.forEach(a => { %>
+            <button type="button" data-lightbox data-full="/images/<%= a[0] %>" data-caption="Ampala Regency Medical Centre — construction progress" aria-label="Enlarge photo"><img src="/images/<%= a[0] %>" alt="<%= a[1] %>" loading="lazy" decoding="async"></button>
+            <% }) %>
+          </div>
+        </article>
       </div>
-      <img src="/images/mara%20nile%20kibaha.png" alt="Mara Nile Group project collage showing excavation, foundations and concrete construction" loading="lazy" decoding="async">
-    </article>
+    </div>
 
-    <article class="project-card">
-      <div class="project-card-heading">
-        <h2>Mara Nile Group</h2>
-        <p>Kibaha, Tanzania — industrial facility progress</p>
-      </div>
-      <img src="/images/mara%20nile%20group%20pro.png" alt="Mara Nile Group project collage showing industrial steel framing and building construction" loading="lazy" decoding="async">
-    </article>
+    <section class="other-projects reveal" aria-labelledby="other-projects-heading">
+      <h2 id="other-projects-heading">Other selected projects</h2>
+      <ul class="chips-row">
+        <li>Hill Farm, Bagamoyo</li>
+        <li>Serengeti Breweries</li>
+      </ul>
+    </section>
+  </div>
+</section>
 
-    <article class="project-card">
-      <div class="project-card-heading">
-        <h2>Residential House</h2>
-        <p>Dar es Salaam, Tanzania</p>
-      </div>
-      <img src="/images/residental%20dar.png" alt="Residential house project collage showing exterior finishing, landscaping and terrazzo work" loading="lazy" decoding="async">
-    </article>
-
-    <article class="project-card">
-      <div class="project-card-heading">
-        <h2>Tanzimoro Distillery</h2>
-        <p>Morogoro, Tanzania</p>
-      </div>
-      <img src="/images/Tanzimoro%20morogogoro.png" alt="Tanzimoro Distillery project collage showing civil foundations and construction works" loading="lazy" decoding="async">
-    </article>
-
-    <article class="project-card project-card-gallery">
-      <div class="project-card-heading">
-        <h2>Ampala Regency Medical Centre</h2>
-        <p>Construction progress and structural works</p>
-      </div>
-      <div class="project-photo-grid">
-        <img src="/images/ampala%20regency%20(1).jpeg" alt="Ampala Regency construction site with reinforced concrete foundations and steel structure" loading="lazy" decoding="async">
-        <img src="/images/ampala%20regency%20(2).jpeg" alt="Ampala Regency building construction progress on site" loading="lazy" decoding="async">
-        <img src="/images/ampala%20regency%20(3).jpeg" alt="Steel frame and structural construction at Ampala Regency" loading="lazy" decoding="async">
-        <img src="/images/ampala%20regency%20(4).jpeg" alt="Ampala Regency construction with a team member on site" loading="lazy" decoding="async">
-        <img src="/images/ampala%20regency%20(5).jpeg" alt="Reinforcement and foundation works at Ampala Regency" loading="lazy" decoding="async">
-        <img src="/images/ampala%20regency%20(6).jpeg" alt="Industrial structural works at the Ampala Regency project" loading="lazy" decoding="async">
-      </div>
-    </article>
-  </section>
-
-  <section class="other-projects" aria-labelledby="other-projects-heading">
-    <h2 id="other-projects-heading">Other selected projects</h2>
-    <ul class="project-list">
-      <li>Hill Farm, Bagamoyo</li>
-      <li>Serengeti Breweries</li>
-    </ul>
-  </section>
+<section class="contact-band">
+  <div class="container contact-band__inner">
+    <div class="reveal"><h2>Have a project in mind?</h2><p>Share the details and we&rsquo;ll respond with next steps.</p></div>
+    <div class="contact-band__actions reveal" data-delay="2"><a class="btn btn--primary btn--lg" href="/contact">Request a Quote <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</section>
 </main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Project photo viewer">
+  <img class="lightbox__img" src="" alt="">
+  <div class="lightbox__bar">
+    <p class="lightbox__cap"></p>
+    <div class="lightbox__btns">
+      <button type="button" data-lb-prev aria-label="Previous photo">&larr;</button>
+      <button type="button" data-lb-next aria-label="Next photo">&rarr;</button>
+      <button type="button" data-lb-close aria-label="Close viewer">&times;</button>
+    </div>
+  </div>
+</dialog>
 
 <%- include('partials/footer') %>
