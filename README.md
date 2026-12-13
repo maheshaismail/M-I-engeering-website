@@ -64,3 +64,6 @@ Free web services sleep after about 15 minutes without traffic and take around a
 
 ## Admin: editing site content
 Sign in at `/admin`. Besides submissions, the admin can edit contact details (phone, WhatsApp, email, address), key page text (home intro, About story, vision, mission, footer), services, team members (with photos) and projects (with photo galleries). Content is stored in the SQLite database and uploaded photos in `UPLOAD_DIR/media`, so both need the persistent disk on Render. Original content is seeded on first run.
+
+## SEO and AI search
+Every page has a unique title, description, canonical URL and social preview image. The site publishes schema.org JSON-LD (GeneralContractor, WebSite, FAQPage, BreadcrumbList), `/sitemap.xml`, `/robots.txt` (search and AI crawlers allowed, `/admin` blocked) and `/llms.txt`, all generated from the admin content. Set `SITE_URL` to the live domain, then submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.

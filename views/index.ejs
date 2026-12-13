@@ -1,4 +1,4 @@
-<%- include('partials/head', { title: 'Home - M & I Dynamic Engineering Ltd', description: 'M & I Dynamic Engineering Ltd is a Class VI Civil and Building Contractor delivering civil, building and industrial projects across Tanzania.' }) %>
+<%- include('partials/head', { title: 'M & I Dynamic Engineering | Civil & Building Contractor, Tanzania', description: 'Class VI CRB-registered civil and building contractor in Dar es Salaam. Roads, buildings, industrial works and flooring for public and private clients across Tanzania.' }) %>
 <%- include('partials/nav') %>
 
 <main id="main">
@@ -196,6 +196,22 @@
 </section>
 
 <!-- ================= CONTACT BAND ================= -->
+<% if (locals.faqs && faqs.length) { %>
+<section class="section section--white" id="faq" aria-labelledby="faq-heading">
+  <div class="container faq">
+    <div class="reveal">
+      <p class="eyebrow">Common questions</p>
+      <h2 class="section-title" id="faq-heading">About M &amp; I Dynamic Engineering</h2>
+    </div>
+    <div class="faq__list reveal">
+      <% faqs.forEach(function (q, i) { %>
+      <details class="faq__item"<%- i === 0 ? ' open' : '' %>><summary><%= q[0] %></summary><p><%= q[1] %></p></details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
 <section class="contact-band">
   <div class="container contact-band__inner">
     <div class="reveal">

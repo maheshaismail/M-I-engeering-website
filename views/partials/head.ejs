@@ -7,6 +7,18 @@
   <meta name="theme-color" content="#001B44" />
   <meta property="og:title" content="<%= title || 'M & I Dynamic Engineering Ltd' %>" />
   <meta property="og:description" content="<%= locals.description || 'Civil and building construction across Tanzania. Engineering trust, delivering excellence.' %>" />
+  <meta name="robots" content="<%= (locals.bodyClass || '').includes('admin') ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1' %>" />
+  <% if (locals.canonical) { %><link rel="canonical" href="<%= canonical %>" />
+  <meta property="og:url" content="<%= canonical %>" />
+  <meta property="og:image" content="<%= ogImage %>" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="M & I Dynamic Engineering Ltd construction team on site in Tanzania" />
+  <meta name="twitter:image" content="<%= ogImage %>" /><% } %>
+  <meta property="og:site_name" content="M & I Dynamic Engineering Ltd" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="<%= title || 'M & I Dynamic Engineering Ltd' %>" />
   <meta property="og:type" content="website" />
   <title><%= title || 'M & I Dynamic Engineering Ltd' %></title>
   <link rel="icon" href="/images/favicon.png" type="image/png">
@@ -14,6 +26,7 @@
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/boot.js"></script>
+  <% (locals.jsonLd || []).forEach(function (j) { %><script type="application/ld+json"><%- j %></script>
+  <% }) %><script src="/js/boot.js"></script>
 </head>
 <body class="<%= locals.bodyClass || '' %>">

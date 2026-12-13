@@ -95,6 +95,7 @@ fs.mkdirSync(uploadDir, { recursive: true });
 const content = require('./lib/content')({ db, uploadDir });
 app.use('/media', express.static(content.mediaDir, { maxAge: '30d', immutable: true }));
 app.use((req, res, next) => { res.locals.cfg = content.settings(); next(); });
+require('./lib/seo')(app, { content });
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, uploadDir),
   filename: (req, file, cb) => {
