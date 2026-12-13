@@ -649,3 +649,28 @@ input[type=file]::file-selector-button{margin-right:1rem;padding:.55rem 1rem;bor
 
 /* static backdrop where the 3D scene is skipped (phones, low-power devices) */
 .hero-scene.is-fallback::before,.page-hero__scene.is-fallback::before{opacity:.5;inset:0;border-radius:0}
+
+.person__avatar--photo img{position:relative;z-index:1;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:50%;display:block}
+
+/* admin content management */
+.admin-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.6rem}
+.admin-nav a{padding:.55rem 1rem;border-radius:999px;border:1px solid rgba(0,27,68,.18);color:var(--navy-900);font-weight:600;font-size:.92rem;background:#fff}
+.admin-nav a[aria-current="page"]{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.admin-saved{margin:0 0 1.2rem;padding:.8rem 1rem;border-radius:10px;background:#e7f7ee;color:#116b3a;font-weight:600}
+.admin-card{border:1px solid rgba(0,27,68,.12);border-radius:14px;padding:1.1rem 1.2rem;background:#fff;margin:0 0 1rem}
+.admin-card h4{margin:0 0 .8rem}
+.admin-card textarea.form-control{min-height:92px;resize:vertical}
+.admin-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.8rem}
+.admin-hint{color:#5a6478;font-size:.88rem;margin:.2rem 0 0}
+.admin-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem;margin:1rem 0}
+.admin-thumb{border:1px solid rgba(0,27,68,.12);border-radius:12px;overflow:hidden;background:#fff}
+.admin-thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.admin-thumb div{display:flex;gap:.4rem;padding:.5rem;flex-wrap:wrap}
+.admin-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.btn-danger{background:#b3261e;color:#fff;border:0;border-radius:999px;padding:.6rem 1.1rem;font-weight:600;cursor:pointer}
+.btn-small{padding:.4rem .8rem;font-size:.85rem}
+.admin-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:700px){.admin-grid2{grid-template-columns:1fr}}
+.admin-body .btn-primary{background:var(--royal);color:#fff;border:0;border-radius:999px;padding:.7rem 1.3rem;font-weight:600;cursor:pointer;display:inline-block}
+.admin-body .btn-primary:hover{background:var(--navy-900)}
+.admin-body .btn-small{padding:.45rem .9rem;font-size:.85rem}

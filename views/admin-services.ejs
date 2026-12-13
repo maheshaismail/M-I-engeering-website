@@ -1,0 +1,39 @@
+<%- include('partials/head', { title: 'Admin - M & I Dynamic Engineering Ltd', bodyClass: 'admin-body' }) %>
+<main class="admin-dashboard" id="main">
+  <div class="admin-heading"><div><p class="eyebrow">Private workspace</p><h1>Services</h1></div></div>
+  <%- include('partials/admin-nav', { adminPage: 'services' }) %>
+  <section class="admin-section">
+    <h3>Add a service</h3>
+    <div class="admin-card"><form method="post" action="/admin/services">
+        <div class="admin-grid2">
+          <div class="form-field"><label>Title</label><input class="form-control" name="title" value="" required maxlength="80"></div>
+          <div class="form-field"><label>Icon</label><select class="form-control" name="icon"><% [['civil','Civil works'],['building','Building'],['industry','Industry'],['shield','Shield'],['target','Target'],['eye','Eye']].forEach(ic => { %><option value="<%= ic[0] %>"<%- false ? (null.icon === ic[0] ? ' selected' : '') : '' %>><%= ic[1] %></option><% }) %></select></div>
+        </div>
+        <div class="form-field"><label>Short description</label><textarea class="form-control" name="summary" maxlength="300"><%= '' %></textarea></div>
+        <div class="form-field"><label>Bullet list (one item per line)</label><textarea class="form-control" name="items" maxlength="1200"><%= '' %></textarea></div>
+        <div class="form-field"><label>Order (1 shows first)</label><input class="form-control" type="number" name="sort_order" value="99" min="1" max="999"></div>
+        <div class="admin-row"><button class="btn btn-primary btn-small" type="submit">Add service</button></div>
+      </form></div>
+  </section>
+  <section class="admin-section">
+    <h3>Current services</h3>
+    <% items.forEach(it => { %>
+    <div class="admin-card"><h4><%= it.title %></h4>
+      <form method="post" action="/admin/services/<%= it.id %>">
+        <div class="admin-grid2">
+          <div class="form-field"><label>Title</label><input class="form-control" name="title" value="<%= it.title %>" required maxlength="80"></div>
+          <div class="form-field"><label>Icon</label><select class="form-control" name="icon"><% [['civil','Civil works'],['building','Building'],['industry','Industry'],['shield','Shield'],['target','Target'],['eye','Eye']].forEach(ic => { %><option value="<%= ic[0] %>"<%- true ? (it.icon === ic[0] ? ' selected' : '') : '' %>><%= ic[1] %></option><% }) %></select></div>
+        </div>
+        <div class="form-field"><label>Short description</label><textarea class="form-control" name="summary" maxlength="300"><%= it.summary %></textarea></div>
+        <div class="form-field"><label>Bullet list (one item per line)</label><textarea class="form-control" name="items" maxlength="1200"><%= it.items %></textarea></div>
+        <div class="form-field"><label>Order (1 shows first)</label><input class="form-control" type="number" name="sort_order" value="<%= it.sort_order %>" min="1" max="999"></div>
+        <div class="admin-row"><button class="btn btn-primary btn-small" type="submit">Save</button></div>
+      </form>
+      <form method="post" action="/admin/services/<%= it.id %>/delete" data-confirm="Delete this service?"><button class="btn-danger btn-small" type="submit">Delete</button></form>
+    </div>
+    <% }) %>
+  </section>
+</main>
+<script src="/js/main.js"></script>
+</body>
+</html>

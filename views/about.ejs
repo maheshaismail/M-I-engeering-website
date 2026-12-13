@@ -9,8 +9,8 @@
     <div class="grid-2">
       <div class="reveal reveal--left">
         <p class="eyebrow">Our story</p>
-        <h2 class="section-title">Built on trust, delivered with discipline.</h2>
-        <p class="section-lede">M & I Dynamic Engineering Ltd is a Tanzania-based civil and building construction company registered as a Class VI Civil and Building Contractor by the Contractors Registration Board (CRB). We deliver projects for public and private sector clients with a focus on safety, quality and timely delivery.</p>
+        <h2 class="section-title"><%= cfg.about_title %></h2>
+        <p class="section-lede"><%= cfg.about_text %></p>
         <div class="section-cta"><a class="btn btn--primary" href="/projects">See our projects <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
       </div>
       <div class="reveal reveal--right">
@@ -45,8 +45,8 @@
 <section class="section section--tint">
   <div class="container">
     <div class="mv-grid equalize">
-      <div class="reveal" data-delay="1"><article class="mv-card tilt" data-n="01"><div class="pillar__icon"><%- include('partials/icon', { name: 'eye' }) %></div><h3>Vision</h3><p>To be a leading construction partner in Tanzania, recognised for quality and trust.</p></article></div>
-      <div class="reveal" data-delay="2"><article class="mv-card tilt" data-n="02"><div class="pillar__icon"><%- include('partials/icon', { name: 'target' }) %></div><h3>Mission</h3><p>Deliver high-quality civil and building projects through skilled teams, modern equipment and sound management practices.</p></article></div>
+      <div class="reveal" data-delay="1"><article class="mv-card tilt" data-n="01"><div class="pillar__icon"><%- include('partials/icon', { name: 'eye' }) %></div><h3>Vision</h3><p><%= cfg.vision %></p></article></div>
+      <div class="reveal" data-delay="2"><article class="mv-card tilt" data-n="02"><div class="pillar__icon"><%- include('partials/icon', { name: 'target' }) %></div><h3>Mission</h3><p><%= cfg.mission %></p></article></div>
     </div>
   </div>
 </section>
@@ -81,7 +81,7 @@
 
 <section class="contact-band">
   <div class="container contact-band__inner">
-    <div class="reveal"><h2>Ready to talk about your project?</h2><p>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam &middot; <%- include('partials/phone') %></p></div>
+    <div class="reveal"><h2>Ready to talk about your project?</h2><p><%= cfg.address %> &middot; <%- include('partials/phone') %></p></div>
     <div class="contact-band__actions reveal" data-delay="2"><a class="btn btn--primary btn--lg" href="/contact">Contact us <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
   </div>
 </section>

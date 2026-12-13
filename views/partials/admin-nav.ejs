@@ -1,0 +1,6 @@
+<% const cur = locals.adminPage || ''; const tabs = [['/admin','Submissions','home'],['/admin/settings','Contacts & text','settings'],['/admin/services','Services','services'],['/admin/team','Team','team'],['/admin/projects','Projects','projects']]; %>
+<nav class="admin-nav" aria-label="Admin sections">
+  <% tabs.forEach(t => { %><a href="<%= t[0] %>"<%- cur === t[2] ? ' aria-current="page"' : '' %>><%= t[1] %></a><% }) %>
+  <a href="/" target="_blank" rel="noopener">View website &nearr;</a>
+</nav>
+<% if (locals.saved) { %><p class="admin-saved" role="status"><%= saved %></p><% } %>

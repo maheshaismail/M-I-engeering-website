@@ -1,6 +1,5 @@
 <%- include('partials/head', { title: 'Home - M & I Dynamic Engineering Ltd', description: 'M & I Dynamic Engineering Ltd is a Class VI Civil and Building Contractor delivering civil, building and industrial projects across Tanzania.' }) %>
 <%- include('partials/nav') %>
-<% const projectNames = ['Hill Farm Bagamoyo', 'GSM Beverage Kigamboni', 'Residential House Kigamboni Kibada', 'Mara Nile Misugusugu', 'Serengeti Breweries', 'Ampala Regency Medical Centre']; %>
 
 <main id="main">
 
@@ -10,11 +9,11 @@
     <div class="hero__copy" data-hero-fade>
       <p class="hero__pill"><i>VI</i> Class VI Civil &amp; Building Contractor &middot; CRB registered</p>
       <h1 class="hero__title" id="hero-title"><span class="word"><span>Engineering</span></span> <span class="word"><span>Trust,</span></span> <span class="word"><span>Delivering</span></span> <span class="word"><span><em>Excellence</em></span></span></h1>
-      <p class="hero__lead">M &amp; I Dynamic Engineering Ltd serves public and private sector clients across Tanzania, with skilled teams, modern equipment and sound project management.</p>
+      <p class="hero__lead"><%= cfg.hero_lede %></p>
       <div class="hero__actions">
         <a class="btn btn--primary btn--lg" href="/contact">Request a Quote <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
         <a class="btn btn--ghost btn--lg" href="/projects">View Our Projects <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn--wa btn--lg" href="https://wa.me/255696487750?text=Hello%20M%20%26%20I%20Dynamic%20Engineering%20Ltd,%20I%20would%20like%20to%20inquire%20about%20your%20construction%20services.">WhatsApp Us <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--wa btn--lg" href="https://wa.me/<%= cfg.whatsappDigits %>?text=Hello%20M%20%26%20I%20Dynamic%20Engineering%20Ltd,%20I%20would%20like%20to%20inquire%20about%20your%20construction%20services.">WhatsApp Us <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </div>
@@ -201,7 +200,7 @@
   <div class="container contact-band__inner">
     <div class="reveal">
       <h2>Let&rsquo;s build something solid.</h2>
-      <p>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam &middot; <%- include('partials/phone') %></p>
+      <p><%= cfg.address %> &middot; <%- include('partials/phone') %></p>
     </div>
     <div class="contact-band__actions reveal" data-delay="2">
       <a class="btn btn--primary btn--lg" href="/contact">Request a Quote <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>

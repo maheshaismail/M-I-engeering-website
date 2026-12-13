@@ -3,7 +3,7 @@
       <div class="footer-grid">
         <div>
           <a class="footer-brand" href="/"><img src="/images/logo-light.png" alt="M & I Dynamic Engineering Limited" width="238" height="80"></a>
-          <p>Registered Class VI Civil &amp; Building Contractor (CRB), serving public and private sector clients across Tanzania.</p>
+          <p><%= cfg.footer_blurb %></p>
         </div>
         <div>
           <h4>Company</h4>
@@ -25,9 +25,9 @@
         </div>
         <div>
           <h4>Contact</h4>
-          <p>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam, Tanzania</p>
+          <p><%= cfg.address %></p>
           <p><%- include('phone') %></p>
-          <p><a href="mailto:midynamicengineeringltd@gmail.com">midynamicengineeringltd@gmail.com</a></p>
+          <p><a href="mailto:<%= cfg.email %>"><%= cfg.email %></a></p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -37,7 +37,7 @@
     </div>
   </footer>
 
-  <a href="https://wa.me/255696487750?text=Hello%20M%20%26%20I%20Dynamic%20Engineering%20Ltd,%20I%20would%20like%20to%20inquire%20about%20your%20construction%20services." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with M & I Dynamic Engineering on WhatsApp" title="Chat on WhatsApp">
+  <a href="https://wa.me/<%= cfg.whatsappDigits %>?text=Hello%20M%20%26%20I%20Dynamic%20Engineering%20Ltd,%20I%20would%20like%20to%20inquire%20about%20your%20construction%20services." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with M & I Dynamic Engineering on WhatsApp" title="Chat on WhatsApp">
     <img src="/images/whatsapp-white.svg" alt="" />
   </a>
 

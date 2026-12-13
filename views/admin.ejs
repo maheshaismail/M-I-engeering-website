@@ -1,6 +1,7 @@
 <%- include('partials/head', { title: 'Admin - M & I Dynamic Engineering Ltd', bodyClass: 'admin-body' }) %>
 <main class="admin-dashboard" id="main">
   <div class="admin-heading"><div><p class="eyebrow">Private workspace</p><h1>Admin Dashboard</h1><p>Review inquiries, tender submissions and job applications from the website.</p></div></div>
+  <%- include('partials/admin-nav', { adminPage: 'home' }) %>
   <section class="admin-section">
     <h3>Change admin password</h3>
     <% if (passwordUpdated) { %><p class="password-success" role="status">Password changed successfully. Use your new password the next time you sign in.</p><% } %>

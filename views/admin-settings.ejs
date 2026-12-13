@@ -1,0 +1,41 @@
+<%- include('partials/head', { title: 'Admin - M & I Dynamic Engineering Ltd', bodyClass: 'admin-body' }) %>
+<main class="admin-dashboard" id="main">
+  <div class="admin-heading"><div><p class="eyebrow">Private workspace</p><h1>Contacts & page text</h1></div></div>
+  <%- include('partials/admin-nav', { adminPage: 'settings' }) %>
+  <form method="post" action="/admin/settings">
+    <section class="admin-section">
+      <h3>Contact details</h3>
+      <p class="admin-hint">Shown in the header area, footer, Contact page and the WhatsApp button. Phone numbers become tap-to-call links.</p>
+      <div class="form-grid">
+        <div class="form-field"><label for="f-phone">Office phone number</label><input class="form-control" id="f-phone" name="phone" value="<%= s.phone %>"><p class="admin-hint">Example: +255 696 487 750</p></div>
+        <div class="form-field"><label for="f-whatsapp">WhatsApp number</label><input class="form-control" id="f-whatsapp" name="whatsapp" value="<%= s.whatsapp %>"><p class="admin-hint">Digits with country code, no plus or spaces. Example: 255696487750</p></div>
+        <div class="form-field"><label for="f-email">Email</label><input class="form-control" id="f-email" name="email" value="<%= s.email %>"></div>
+        <div class="form-field"><label for="f-address">Office address</label><input class="form-control" id="f-address" name="address" value="<%= s.address %>"></div>
+      </div>
+    </section>
+    <section class="admin-section">
+      <h3>Home page</h3>
+      <div class="form-grid"><div class="form-field"><label for="f-hero_lede">Intro text under the main headline</label><textarea class="form-control" id="f-hero_lede" name="hero_lede"><%= s.hero_lede %></textarea></div></div>
+    </section>
+    <section class="admin-section">
+      <h3>About page</h3>
+      <div class="form-grid">
+        <div class="form-field"><label for="f-about_title">Story heading</label><input class="form-control" id="f-about_title" name="about_title" value="<%= s.about_title %>"></div>
+        <div class="form-field"><label for="f-about_text">Story text</label><textarea class="form-control" id="f-about_text" name="about_text"><%= s.about_text %></textarea></div>
+        <div class="form-field"><label for="f-vision">Vision</label><textarea class="form-control" id="f-vision" name="vision"><%= s.vision %></textarea></div>
+        <div class="form-field"><label for="f-mission">Mission</label><textarea class="form-control" id="f-mission" name="mission"><%= s.mission %></textarea></div>
+      </div>
+    </section>
+    <section class="admin-section">
+      <h3>Footer and projects page</h3>
+      <div class="form-grid">
+        <div class="form-field"><label for="f-footer_blurb">Footer description</label><textarea class="form-control" id="f-footer_blurb" name="footer_blurb"><%= s.footer_blurb %></textarea></div>
+        <div class="form-field"><label for="f-other_projects">Other selected projects (one per line, no photos)</label><textarea class="form-control" id="f-other_projects" name="other_projects"><%= s.other_projects %></textarea></div>
+      </div>
+    </section>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">Save changes</button></div>
+  </form>
+</main>
+<script src="/js/main.js"></script>
+</body>
+</html>

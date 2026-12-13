@@ -1,23 +1,5 @@
 <%- include('partials/head', { title: 'Projects - M & I Dynamic Engineering Ltd', description: 'Selected construction and industrial projects by M & I Dynamic Engineering Ltd across Tanzania.' }) %>
 <%- include('partials/nav') %>
-<%
-  const cards = [
-    { name: 'GSM Beverage Plant', place: 'Kigamboni, Dar es Salaam', tag: 'Industrial', file: 'gsm-group.jpg', alt: 'GSM Beverage Plant project collage showing drainage, flooring and industrial building works' },
-    { name: 'Mara Nile Group', place: 'Kibaha, Tanzania — construction and structural works', tag: 'Structural', file: 'mara-nile-kibaha.jpg', alt: 'Mara Nile Group project collage showing excavation, foundations and concrete construction' },
-    { name: 'Mara Nile Group', place: 'Kibaha, Tanzania — industrial facility progress', tag: 'Industrial', file: 'mara-nile-industrial.jpg', alt: 'Mara Nile Group project collage showing industrial steel framing and building construction' },
-    { name: 'Residential House', place: 'Dar es Salaam, Tanzania', tag: 'Building', file: 'residential-dar.jpg', alt: 'Residential house project collage showing exterior finishing, landscaping and terrazzo work' },
-    { name: 'Tanzimoro Distillery', place: 'Morogoro, Tanzania', tag: 'Civil', file: 'tanzimoro.jpg', alt: 'Tanzimoro Distillery project collage showing civil foundations and construction works' }
-  ];
-  const ampala = [
-    ['ampala-epoxy-1.jpg', 'Ampala Regency Medical Centre imaging room with first epoxy coat being applied'],
-    ['ampala-epoxy-2.jpg', 'Epoxy flooring in progress around the medical imaging equipment'],
-    ['ampala-epoxy-3.jpg', 'Wide view of the imaging room floor before the final coat'],
-    ['ampala-epoxy-4.jpg', 'Applicator spreading epoxy resin with a trowel in the imaging room'],
-    ['ampala-epoxy-5.jpg', 'Self-levelling epoxy floor drying in the Ampala Regency imaging room'],
-    ['ampala-epoxy-6.jpg', 'Roller application of the epoxy finish coat around steel columns'],
-    ['ampala-epoxy-7.jpg', 'Finished glossy grey epoxy floor in the Ampala Regency imaging room']
-  ];
-%>
 
 <main id="main">
 <%- include('partials/page-hero', { crumb: 'Projects', eyebrow: 'Selected work', heading: 'Projects & Portfolio', lead: 'A closer look at our construction and industrial projects across Tanzania.' }) %>
@@ -25,37 +7,38 @@
 <section class="section section--tint">
   <div class="container">
     <div class="project-grid equalize" aria-label="Featured project galleries">
-      <% cards.forEach((c, i) => { %>
+      <% projects.forEach((p, i) => { const n = p.images.length; if (!n) return; %>
+      <% if (n === 1) { const im = p.images[0]; %>
       <div class="reveal" data-delay="<%= (i % 3) + 1 %>">
         <article class="project-card tilt" data-tilt="5">
-          <button class="project-card__media" type="button" data-lightbox data-full="/images/<%= c.file %>" data-caption="<%= c.name %> — <%= c.place %>" aria-label="Enlarge photos of <%= c.name %>">
-            <img src="/images/<%= c.file %>" alt="<%= c.alt %>" loading="lazy" decoding="async">
+          <button class="project-card__media" type="button" data-lightbox data-full="<%= im.src %>" data-caption="<%= p.name %> — <%= p.place %>" aria-label="Enlarge photos of <%= p.name %>">
+            <img src="<%= im.src %>" alt="<%= im.alt || p.name %>" loading="lazy" decoding="async">
             <span class="project-card__zoom"><%- include('partials/icon', { name: 'zoom' }) %></span>
           </button>
-          <div class="project-card__body"><small><%= c.tag %></small><h2><%= c.name %></h2><p><%= c.place %></p></div>
+          <div class="project-card__body"><% if (p.tag) { %><small><%= p.tag %></small><% } %><h2><%= p.name %></h2><p><%= p.place %></p></div>
         </article>
       </div>
-      <% }) %>
-
+      <% } else { %>
       <div class="reveal is-wide" data-delay="1">
         <article class="project-card">
-          <div class="project-card__body"><small>Medical centre</small><h2>Ampala Regency Medical Centre</h2><p>Seamless epoxy flooring in the diagnostic imaging suite</p></div>
-          <div class="photo-grid photo-grid--7">
-            <% ampala.forEach(a => { %>
-            <button type="button" data-lightbox data-full="/images/<%= a[0] %>" data-caption="Ampala Regency Medical Centre — epoxy flooring works" aria-label="Enlarge photo"><img src="/images/<%= a[0] %>" alt="<%= a[1] %>" loading="lazy" decoding="async"></button>
+          <div class="project-card__body"><% if (p.tag) { %><small><%= p.tag %></small><% } %><h2><%= p.name %></h2><p><%= p.place %></p></div>
+          <div class="photo-grid<%= n === 7 ? ' photo-grid--7' : '' %>">
+            <% p.images.forEach(im => { %>
+            <button type="button" data-lightbox data-full="<%= im.src %>" data-caption="<%= p.name %>" aria-label="Enlarge photo"><img src="<%= im.src %>" alt="<%= im.alt || p.name %>" loading="lazy" decoding="async"></button>
             <% }) %>
           </div>
         </article>
       </div>
+      <% } %>
+      <% }) %>
     </div>
 
+    <% if (cfg.otherProjectsList.length) { %>
     <section class="other-projects reveal" aria-labelledby="other-projects-heading">
       <h2 id="other-projects-heading">Other selected projects</h2>
-      <ul class="chips-row">
-        <li>Hill Farm, Bagamoyo</li>
-        <li>Serengeti Breweries</li>
-      </ul>
+      <ul class="chips-row"><% cfg.otherProjectsList.forEach(o => { %><li><%= o %></li><% }) %></ul>
     </section>
+    <% } %>
   </div>
 </section>
 

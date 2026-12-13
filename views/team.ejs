@@ -9,13 +9,6 @@
     { icon: 'helmet', title: 'HSE Officers', text: 'Health, Safety and Environment compliance and training.' },
     { icon: 'hammer', title: 'Skilled Workforce', text: 'Experienced masons, carpenters, welders, machine operators and labour.' }
   ];
-  const people = [
-    { initials: 'MK', name: 'Mathew Komba', role: 'Managing Director' },
-    { initials: 'IK', name: 'Innocent Kanuya', role: 'Technical Manager' },
-    { initials: 'SM', name: 'Stephano Makungu', role: 'Civil & Project Engineer' },
-    { initials: 'DP', name: 'Doricas Paul', role: 'Accountant' },
-    { initials: 'OM', name: 'Owen Mwinuka', role: 'Quantity Surveyor' }
-  ];
 %>
 
 <main id="main">
@@ -48,7 +41,7 @@
     <div class="roster equalize">
       <% people.forEach((p, i) => { %>
       <div class="reveal" data-delay="<%= i + 1 %>">
-        <article class="person tilt" data-tilt="9"><div class="person__avatar"><span><%= p.initials %></span></div><h3><%= p.name %></h3><p><%= p.role %></p></article>
+        <article class="person tilt" data-tilt="9"><div class="person__avatar<%= p.photo ? ' person__avatar--photo' : '' %>"><% if (p.photo) { %><img src="<%= p.photo %>" alt="<%= p.name %>" loading="lazy" decoding="async"><% } else { %><span><%= p.initials %></span><% } %></div><h3><%= p.name %></h3><p><%= p.role %></p></article>
       </div>
       <% }) %>
     </div>
@@ -71,7 +64,7 @@
 
 <section class="contact-band">
   <div class="container contact-band__inner">
-    <div class="reveal"><h2>Talk to the team.</h2><p>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam, Tanzania &middot; <%- include('partials/phone') %></p></div>
+    <div class="reveal"><h2>Talk to the team.</h2><p><%= cfg.address %> &middot; <%- include('partials/phone') %></p></div>
     <div class="contact-band__actions reveal" data-delay="2"><a class="btn btn--primary btn--lg" href="/contact">Contact us <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
   </div>
 </section>

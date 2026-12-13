@@ -1,0 +1,45 @@
+<%- include('partials/head', { title: 'Admin - M & I Dynamic Engineering Ltd', bodyClass: 'admin-body' }) %>
+<main class="admin-dashboard" id="main">
+  <div class="admin-heading"><div><p class="eyebrow">Private workspace</p><h1>Team</h1></div></div>
+  <%- include('partials/admin-nav', { adminPage: 'team' }) %>
+  <section class="admin-section">
+    <h3>Add a person</h3>
+    <div class="admin-card">
+      <form method="post" action="/admin/team" enctype="multipart/form-data">
+        <div class="admin-grid2">
+          <div class="form-field"><label>Full name</label><input class="form-control" name="name" required maxlength="80"></div>
+          <div class="form-field"><label>Position</label><input class="form-control" name="role" maxlength="80"></div>
+        </div>
+        <div class="admin-grid2">
+          <div class="form-field"><label>Photo (optional)</label><input class="form-control" type="file" name="photo" accept="image/jpeg,image/png,image/webp"></div>
+          <div class="form-field"><label>Order (1 shows first)</label><input class="form-control" type="number" name="sort_order" value="99" min="1" max="999"></div>
+        </div>
+        <div class="admin-row"><button class="btn btn-primary btn-small" type="submit">Add person</button></div>
+      </form>
+    </div>
+  </section>
+  <section class="admin-section">
+    <h3>Current team</h3>
+    <% items.forEach(it => { %>
+    <div class="admin-card">
+      <div class="admin-row"><% if (it.photo) { %><img class="admin-avatar" src="<%= it.photo %>" alt=""><% } %><h4><%= it.name %></h4></div>
+      <form method="post" action="/admin/team/<%= it.id %>" enctype="multipart/form-data">
+        <div class="admin-grid2">
+          <div class="form-field"><label>Full name</label><input class="form-control" name="name" value="<%= it.name %>" required maxlength="80"></div>
+          <div class="form-field"><label>Position</label><input class="form-control" name="role" value="<%= it.role %>" maxlength="80"></div>
+        </div>
+        <div class="admin-grid2">
+          <div class="form-field"><label>Replace photo</label><input class="form-control" type="file" name="photo" accept="image/jpeg,image/png,image/webp"></div>
+          <div class="form-field"><label>Order</label><input class="form-control" type="number" name="sort_order" value="<%= it.sort_order %>" min="1" max="999"></div>
+        </div>
+        <% if (it.photo) { %><label><input type="checkbox" name="remove_photo" value="1"> Remove current photo</label><% } %>
+        <div class="admin-row"><button class="btn btn-primary btn-small" type="submit">Save</button></div>
+      </form>
+      <form method="post" action="/admin/team/<%= it.id %>/delete" data-confirm="Remove this person from the team page?"><button class="btn-danger btn-small" type="submit">Delete</button></form>
+    </div>
+    <% }) %>
+  </section>
+</main>
+<script src="/js/main.js"></script>
+</body>
+</html>

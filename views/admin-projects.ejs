@@ -1,0 +1,35 @@
+<%- include('partials/head', { title: 'Admin - M & I Dynamic Engineering Ltd', bodyClass: 'admin-body' }) %>
+<main class="admin-dashboard" id="main">
+  <div class="admin-heading"><div><p class="eyebrow">Private workspace</p><h1>Projects</h1></div></div>
+  <%- include('partials/admin-nav', { adminPage: 'projects' }) %>
+  <section class="admin-section">
+    <h3>Add a project</h3>
+    <div class="admin-card">
+      <form method="post" action="/admin/projects">
+        <div class="admin-grid2">
+          <div class="form-field"><label>Project name</label><input class="form-control" name="name" required maxlength="100"></div>
+          <div class="form-field"><label>Location or short description</label><input class="form-control" name="place" maxlength="200"></div>
+        </div>
+        <div class="admin-grid2">
+          <div class="form-field"><label>Type (for example Industrial, Building, Civil)</label><input class="form-control" name="tag" maxlength="40"></div>
+          <div class="form-field"><label>Order (1 shows first)</label><input class="form-control" type="number" name="sort_order" value="99" min="1" max="999"></div>
+        </div>
+        <p class="admin-hint">After creating the project you can upload its photos.</p>
+        <div class="admin-row"><button class="btn btn-primary btn-small" type="submit">Create project</button></div>
+      </form>
+    </div>
+  </section>
+  <section class="admin-section">
+    <h3>Current projects</h3>
+    <% items.forEach(it => { %>
+    <div class="admin-card admin-row">
+      <% if (it.images[0]) { %><img class="admin-avatar" src="<%= it.images[0].src %>" alt=""><% } %>
+      <div><strong><%= it.name %></strong><p class="admin-hint"><%= it.place %> &middot; <%= it.images.length %> photo(s)</p></div>
+      <a class="btn btn-primary btn-small" href="/admin/projects/<%= it.id %>">Edit</a>
+    </div>
+    <% }) %>
+  </section>
+</main>
+<script src="/js/main.js"></script>
+</body>
+</html>

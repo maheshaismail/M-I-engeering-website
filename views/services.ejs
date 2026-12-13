@@ -7,39 +7,17 @@
 <section class="section section--white">
   <div class="container">
     <div class="services-grid services-grid--light equalize">
-      <div class="reveal" data-delay="1">
+      <% services.forEach((sv, i) => { %>
+      <div class="reveal" data-delay="<%= (i % 3) + 1 %>">
         <article class="service-card tilt">
-          <span class="service-card__num" aria-hidden="true">01</span>
-          <div class="service-card__icon"><%- include('partials/icon', { name: 'civil' }) %></div>
-          <h3>Civil Works</h3>
-          <p>Infrastructure built to last, from the first earthworks to the final surface.</p>
-          <ul class="service-list">
-            <li>Roads and highways</li><li>Drainage systems</li><li>Bridges and culverts</li><li>Water supply and sanitation</li><li>Earthworks and site preparation</li>
-          </ul>
+          <span class="service-card__num" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
+          <div class="service-card__icon"><%- include('partials/icon', { name: sv.icon }) %></div>
+          <h3><%= sv.title %></h3>
+          <p><%= sv.summary %></p>
+          <% if (sv.list.length) { %><ul class="service-list"><% sv.list.forEach(li => { %><li><%= li %></li><% }) %></ul><% } %>
         </article>
       </div>
-      <div class="reveal" data-delay="2">
-        <article class="service-card tilt">
-          <span class="service-card__num" aria-hidden="true">02</span>
-          <div class="service-card__icon"><%- include('partials/icon', { name: 'building' }) %></div>
-          <h3>Building Works</h3>
-          <p>Residential, commercial and institutional buildings, finished with care.</p>
-          <ul class="service-list">
-            <li>Residential, commercial and institutional buildings</li><li>Renovation and remodeling</li><li>Finishing and interior works</li><li>Terrazzo flooring works</li>
-          </ul>
-        </article>
-      </div>
-      <div class="reveal" data-delay="3">
-        <article class="service-card tilt">
-          <span class="service-card__num" aria-hidden="true">03</span>
-          <div class="service-card__icon"><%- include('partials/icon', { name: 'industry' }) %></div>
-          <h3>Industrial Projects</h3>
-          <p>Factories, warehouses and the heavy structures that keep industry running.</p>
-          <ul class="service-list">
-            <li>Factory and warehouse construction</li><li>Structural steelworks</li><li>Industrial facilities and utilities</li><li>Concrete works for heavy machinery installations</li>
-          </ul>
-        </article>
-      </div>
+      <% }) %>
     </div>
   </div>
 </section>

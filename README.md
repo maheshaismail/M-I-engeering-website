@@ -61,3 +61,6 @@ The home page video (`public/images/20260715_182958.mp4`) is gitignored; upload 
 
 ### Keeping a free Render instance awake
 Free web services sleep after about 15 minutes without traffic and take around a minute to wake. Create a free monitor at uptimerobot.com (HTTP, every 5 minutes) pointing at `https://YOUR-SITE.onrender.com/healthz` to keep it warm. Upgrading to the Starter plan removes sleeping entirely.
+
+## Admin: editing site content
+Sign in at `/admin`. Besides submissions, the admin can edit contact details (phone, WhatsApp, email, address), key page text (home intro, About story, vision, mission, footer), services, team members (with photos) and projects (with photo galleries). Content is stored in the SQLite database and uploaded photos in `UPLOAD_DIR/media`, so both need the persistent disk on Render. Original content is seeded on first run.

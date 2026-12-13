@@ -7,9 +7,9 @@
 <section class="section section--white">
   <div class="container">
     <div class="contact-cards">
-      <div class="info-card reveal" data-delay="1"><i><%- include('partials/icon', { name: 'pin' }) %></i><div><strong>Office</strong><span>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam, Tanzania</span></div></div>
+      <div class="info-card reveal" data-delay="1"><i><%- include('partials/icon', { name: 'pin' }) %></i><div><strong>Office</strong><span><%= cfg.address %></span></div></div>
       <div class="info-card reveal" data-delay="2"><i><%- include('partials/icon', { name: 'phone' }) %></i><div><strong>Phone</strong><%- include('partials/phone') %></div></div>
-      <div class="info-card reveal" data-delay="3"><i><%- include('partials/icon', { name: 'mail' }) %></i><div><strong>Email</strong><a href="mailto:midynamicengineeringltd@gmail.com">midynamicengineeringltd@gmail.com</a></div></div>
+      <div class="info-card reveal" data-delay="3"><i><%- include('partials/icon', { name: 'mail' }) %></i><div><strong>Email</strong><a href="mailto:<%= cfg.email %>"><%= cfg.email %></a></div></div>
     </div>
 
     <div class="contact-grid">
@@ -36,7 +36,7 @@
           <div class="map-controls" aria-label="Map zoom controls"><button type="button" class="map-zoom-in" aria-label="Zoom in">+</button><button type="button" class="map-zoom-out" aria-label="Zoom out">&minus;</button></div>
           <a class="map-live-badge" href="https://maps.app.goo.gl/Gdh5UMEDjpBi2ey16?g_st=aw" target="_blank" rel="noopener">Open live Google Map <span aria-hidden="true">&nearr;</span></a>
         </div>
-        <div class="map-location"><strong>M & I Dynamic Engineering Ltd</strong><span>Hugo House, Plot No. 22, Kinondoni, Dar es Salaam</span></div>
+        <div class="map-location"><strong>M & I Dynamic Engineering Ltd</strong><span><%= cfg.address %></span></div>
         <a class="map-link map-live-link" href="https://maps.app.goo.gl/Gdh5UMEDjpBi2ey16?g_st=aw" target="_blank" rel="noopener">Open live Google Map <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>

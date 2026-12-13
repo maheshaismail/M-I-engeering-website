@@ -92,6 +92,9 @@ db.prepare(`CREATE TABLE IF NOT EXISTS applications (
 // File uploads
 const uploadDir = path.resolve(process.env.UPLOAD_DIR || path.join(__dirname, 'uploads'));
 fs.mkdirSync(uploadDir, { recursive: true });
+const content = require('./lib/content')({ db, uploadDir });
+app.use('/media', express.static(content.mediaDir, { maxAge: '30d', immutable: true }));
+app.use((req, res, next) => { res.locals.cfg = content.settings(); next(); });
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, uploadDir),
   filename: (req, file, cb) => {
@@ -157,12 +160,12 @@ function sanitize(input){
 }
 
 // Routes - frontend pages
-app.get('/', (req, res) => res.render('index', { site: { name: 'M & I Dynamic Engineering Ltd' } }));
+app.get('/', (req, res) => res.render('index', { site: { name: 'M & I Dynamic Engineering Ltd' }, projectNames: content.projectNames() }));
 app.get('/about', (req, res) => res.render('about'));
-app.get('/services', (req, res) => res.render('services'));
-app.get('/team', (req, res) => res.render('team'));
+app.get('/services', (req, res) => res.render('services', { services: content.services() }));
+app.get('/team', (req, res) => res.render('team', { people: content.team() }));
 app.get('/equipment', (req, res) => res.render('equipment'));
-app.get('/projects', (req, res) => res.render('projects'));
+app.get('/projects', (req, res) => res.render('projects', { projects: content.projects() }));
 app.get('/contact', (req, res) => res.render('contact'));
 app.get('/careers', (req, res) => res.render('careers'));
 app.get('/tender', (req, res) => res.render('tender'));
@@ -235,6 +238,8 @@ app.use('/admin', basicAuth({
   },
   challenge: true
 }));
+
+app.use('/admin', content.router);
 
 app.get('/admin', (req, res) => {
   const inquiries = db.prepare('SELECT * FROM inquiries ORDER BY datetime(created_at) DESC, id DESC LIMIT 200').all();

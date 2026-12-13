@@ -1,0 +1,46 @@
+<%- include('partials/head', { title: 'Admin - M & I Dynamic Engineering Ltd', bodyClass: 'admin-body' }) %>
+<main class="admin-dashboard" id="main">
+  <div class="admin-heading"><div><p class="eyebrow">Private workspace</p><h1>Edit project</h1></div></div>
+  <%- include('partials/admin-nav', { adminPage: 'projects' }) %>
+  <p><a href="/admin/projects">&larr; All projects</a></p>
+  <section class="admin-section">
+    <h3>Details</h3>
+    <form method="post" action="/admin/projects/<%= p.id %>">
+      <div class="admin-grid2">
+        <div class="form-field"><label>Project name</label><input class="form-control" name="name" value="<%= p.name %>" required maxlength="100"></div>
+        <div class="form-field"><label>Location or short description</label><input class="form-control" name="place" value="<%= p.place %>" maxlength="200"></div>
+      </div>
+      <div class="admin-grid2">
+        <div class="form-field"><label>Type</label><input class="form-control" name="tag" value="<%= p.tag %>" maxlength="40"></div>
+        <div class="form-field"><label>Order</label><input class="form-control" type="number" name="sort_order" value="<%= p.sort_order %>" min="1" max="999"></div>
+      </div>
+      <div class="admin-row"><button class="btn btn-primary btn-small" type="submit">Save details</button></div>
+    </form>
+  </section>
+  <section class="admin-section">
+    <h3>Photos</h3>
+    <p class="admin-hint">One photo shows as a single card. Two or more show as a gallery. The first photo is the cover.</p>
+    <div class="admin-thumbs">
+      <% p.images.forEach((im, idx) => { %>
+      <div class="admin-thumb">
+        <img src="<%= im.src %>" alt="" loading="lazy">
+        <div>
+          <% if (idx > 0) { %><form method="post" action="/admin/projects/<%= p.id %>/images/<%= im.id %>/first"><button class="btn btn-primary btn-small" type="submit">Make first</button></form><% } else { %><small>Cover</small><% } %>
+          <form method="post" action="/admin/projects/<%= p.id %>/images/<%= im.id %>/delete" data-confirm="Delete this photo?"><button class="btn-danger btn-small" type="submit">Delete</button></form>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <form method="post" action="/admin/projects/<%= p.id %>/images" enctype="multipart/form-data">
+      <div class="form-field"><label for="photos">Add photos (JPG, PNG or WebP, up to 12 at a time)</label><input class="form-control" id="photos" type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required></div>
+      <div class="admin-row"><button class="btn btn-primary btn-small" type="submit">Upload photos</button></div>
+    </form>
+  </section>
+  <section class="admin-section">
+    <h3>Delete project</h3>
+    <form method="post" action="/admin/projects/<%= p.id %>/delete" data-confirm="Delete this project and all its photos?"><button class="btn-danger" type="submit">Delete project</button></form>
+  </section>
+</main>
+<script src="/js/main.js"></script>
+</body>
+</html>
