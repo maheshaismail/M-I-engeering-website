@@ -28,6 +28,10 @@
           <p><%= cfg.address %></p>
           <p><%- include('phone') %></p>
           <p><a href="mailto:<%= cfg.email %>"><%= cfg.email %></a></p>
+          <ul class="footer-social" aria-label="Social links">
+            <% if (cfg.instagram) { %><li><a href="<%= cfg.instagram %>" target="_blank" rel="noopener noreferrer me" aria-label="M &amp; I Dynamic on Instagram"><img src="/images/instagram-white.svg" alt="" width="22" height="22"></a></li><% } %>
+            <li><a href="https://wa.me/<%= cfg.whatsappDigits %>" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><img src="/images/whatsapp-white.svg" alt="" width="22" height="22"></a></li>
+          </ul>
         </div>
       </div>
       <div class="footer-bottom">
