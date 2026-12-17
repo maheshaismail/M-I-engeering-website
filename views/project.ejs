@@ -1,0 +1,65 @@
+<%- include('partials/head', { title: p.name + ' | M & I Dynamic Engineering', description: p.summary.length > 155 ? p.summary.slice(0, 152) + '...' : p.summary }) %>
+<%- include('partials/nav') %>
+
+<main id="main">
+<%- include('partials/page-hero', { crumb: p.name, crumbParent: ['Projects', '/projects'], eyebrow: [p.tag, p.place].filter(Boolean).join(' · '), heading: p.name, lead: p.summary }) %>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="project-facts">
+      <aside class="fact-sheet reveal" aria-label="Project at a glance">
+        <h2>Project at a glance</h2>
+        <dl>
+          <% if (p.client) { %><div><dt>Client</dt><dd><%= p.client %></dd></div><% } %>
+          <% if (p.place) { %><div><dt>Location</dt><dd><%= p.place %></dd></div><% } %>
+          <% if (p.tag) { %><div><dt>Type</dt><dd><%= p.tag %></dd></div><% } %>
+          <% if (p.year) { %><div><dt>Period</dt><dd><%= p.year %></dd></div><% } %>
+          <div><dt>Contractor</dt><dd>M &amp; I Dynamic Engineering Ltd</dd></div>
+        </dl>
+      </aside>
+      <% if (p.list.length) { %>
+      <div class="scope reveal" data-delay="1">
+        <h2>Scope of work</h2>
+        <ul class="checks"><% p.list.forEach(function (item) { %><li><%- include('partials/icon', { name: 'check' }) %><%= item %></li><% }) %></ul>
+      </div>
+      <% } %>
+    </div>
+
+    <% if (p.images.length) { %>
+    <h2 class="gallery-title reveal">Site photos</h2>
+    <div class="gallery" aria-label="Photos of <%= p.name %>">
+      <% p.images.forEach(function (im, i) { %>
+      <button type="button" class="reveal" data-delay="<%= (i % 3) + 1 %>" data-lightbox data-full="<%= im.src %>" data-caption="<%= p.name %>" aria-label="Enlarge photo <%= i + 1 %> of <%= p.images.length %>"><img src="<%= im.src %>" alt="<%= im.alt || p.name %>" loading="<%= i < 2 ? 'eager' : 'lazy' %>" decoding="async"></button>
+      <% }) %>
+    </div>
+    <% } %>
+
+    <nav class="project-nav" aria-label="More projects">
+      <a href="<%= prev.url %>" class="project-nav__link"><small>&larr; Previous project</small><span><%= prev.name %></span></a>
+      <a href="/projects" class="project-nav__all">All projects</a>
+      <a href="<%= next.url %>" class="project-nav__link project-nav__link--next"><small>Next project &rarr;</small><span><%= next.name %></span></a>
+    </nav>
+  </div>
+</section>
+
+<section class="contact-band">
+  <div class="container contact-band__inner">
+    <div class="reveal"><h2>Planning something similar?</h2><p>Tell us about your site and scope, and we&rsquo;ll respond with next steps.</p></div>
+    <div class="contact-band__actions reveal" data-delay="2"><a class="btn btn--primary btn--lg" href="/contact">Request a Quote <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Project photo viewer">
+  <img class="lightbox__img" src="" alt="">
+  <div class="lightbox__bar">
+    <p class="lightbox__cap"></p>
+    <div class="lightbox__btns">
+      <button type="button" data-lb-prev aria-label="Previous photo">&larr;</button>
+      <button type="button" data-lb-next aria-label="Next photo">&rarr;</button>
+      <button type="button" data-lb-close aria-label="Close viewer">&times;</button>
+    </div>
+  </div>
+</dialog>
+
+<%- include('partials/footer') %>

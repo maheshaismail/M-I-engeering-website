@@ -1,4 +1,4 @@
-<%- include('partials/head', { title: 'Projects & Portfolio | M & I Dynamic Engineering', description: 'Selected construction projects across Tanzania, including GSM Beverage Plant, Mara Nile Group, Tanzimoro Distillery and epoxy flooring at Ampala Regency Medical Centre.' }) %>
+<%- include('partials/head', { title: 'Projects & Portfolio | M & I Dynamic Engineering', description: 'Selected construction projects across Tanzania, including ethanol plants, an effluent treatment plant, a medical centre cath lab and industrial drainage.' }) %>
 <%- include('partials/nav') %>
 
 <main id="main">
@@ -6,37 +6,25 @@
 
 <section class="section section--tint">
   <div class="container">
-    <div class="project-grid equalize" aria-label="Featured project galleries">
-      <% projects.forEach((p, i) => { const n = p.images.length; if (!n) return; %>
-      <% if (n === 1) { const im = p.images[0]; %>
+    <div class="project-index equalize" aria-label="Projects">
+      <% projects.forEach(function (p, i) { if (!p.images.length) return; %>
       <div class="reveal" data-delay="<%= (i % 3) + 1 %>">
-        <article class="project-card tilt" data-tilt="5">
-          <button class="project-card__media" type="button" data-lightbox data-full="<%= im.src %>" data-caption="<%= p.name %> — <%= p.place %>" aria-label="Enlarge photos of <%= p.name %>">
-            <img src="<%= im.src %>" alt="<%= im.alt || p.name %>" loading="lazy" decoding="async">
-            <span class="project-card__zoom"><%- include('partials/icon', { name: 'zoom' }) %></span>
-          </button>
-          <div class="project-card__body"><% if (p.tag) { %><small><%= p.tag %></small><% } %><h2><%= p.name %></h2><p><%= p.place %></p></div>
-        </article>
+        <a class="pcard tilt" data-tilt="5" href="<%= p.url %>">
+          <span class="pcard__media"><img src="<%= p.images[0].src %>" alt="<%= p.images[0].alt || p.name %>" loading="<%= i < 3 ? 'eager' : 'lazy' %>" decoding="async"><% if (p.tag) { %><span class="pcard__tag"><%= p.tag %></span><% } %></span>
+          <span class="pcard__body">
+            <h2><%= p.name %></h2>
+            <span class="pcard__meta"><%= [p.client !== p.name ? p.client : '', p.place].filter(Boolean).join(' · ') %></span>
+            <span class="pcard__more"><%= p.images.length %> photo<%= p.images.length === 1 ? '' : 's' %> &middot; View project <span class="btn__arrow" aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a>
       </div>
-      <% } else { %>
-      <div class="reveal is-wide" data-delay="1">
-        <article class="project-card">
-          <div class="project-card__body"><% if (p.tag) { %><small><%= p.tag %></small><% } %><h2><%= p.name %></h2><p><%= p.place %></p></div>
-          <div class="photo-grid<%= n === 7 ? ' photo-grid--7' : '' %>">
-            <% p.images.forEach(im => { %>
-            <button type="button" data-lightbox data-full="<%= im.src %>" data-caption="<%= p.name %>" aria-label="Enlarge photo"><img src="<%= im.src %>" alt="<%= im.alt || p.name %>" loading="lazy" decoding="async"></button>
-            <% }) %>
-          </div>
-        </article>
-      </div>
-      <% } %>
       <% }) %>
     </div>
 
     <% if (cfg.otherProjectsList.length) { %>
     <section class="other-projects reveal" aria-labelledby="other-projects-heading">
       <h2 id="other-projects-heading">Other selected projects</h2>
-      <ul class="chips-row"><% cfg.otherProjectsList.forEach(o => { %><li><%= o %></li><% }) %></ul>
+      <ul class="chips-row"><% cfg.otherProjectsList.forEach(function (o) { %><li><%= o %></li><% }) %></ul>
     </section>
     <% } %>
   </div>
@@ -50,16 +38,5 @@
 </section>
 </main>
 
-<dialog class="lightbox" id="lightbox" aria-label="Project photo viewer">
-  <img class="lightbox__img" src="" alt="">
-  <div class="lightbox__bar">
-    <p class="lightbox__cap"></p>
-    <div class="lightbox__btns">
-      <button type="button" data-lb-prev aria-label="Previous photo">&larr;</button>
-      <button type="button" data-lb-next aria-label="Next photo">&rarr;</button>
-      <button type="button" data-lb-close aria-label="Close viewer">&times;</button>
-    </div>
-  </div>
-</dialog>
 
 <%- include('partials/footer') %>

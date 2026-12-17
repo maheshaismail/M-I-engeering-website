@@ -14,6 +14,13 @@
         <div class="form-field"><label>Type</label><input class="form-control" name="tag" value="<%= p.tag %>" maxlength="40"></div>
         <div class="form-field"><label>Order</label><input class="form-control" type="number" name="sort_order" value="<%= p.sort_order %>" min="1" max="999"></div>
       </div>
+      <div class="admin-grid2">
+        <div class="form-field"><label>Client (leave empty if not for publication)</label><input class="form-control" name="client" value="<%= p.client %>" maxlength="160"></div>
+        <div class="form-field"><label>Period or year</label><input class="form-control" name="year" value="<%= p.year %>" maxlength="40"></div>
+      </div>
+      <div class="form-field"><label>Short summary (shown at the top of the project page)</label><textarea class="form-control" name="summary" maxlength="700"><%= p.summary %></textarea></div>
+      <div class="form-field"><label>Scope of work (one item per line)</label><textarea class="form-control" name="scope" maxlength="900" rows="5"><%= p.scope %></textarea></div>
+      <p class="admin-hint">Page address: <a href="<%= p.url %>" target="_blank" rel="noopener"><%= p.url %></a></p>
       <div class="admin-row"><button class="btn btn-primary btn-small" type="submit">Save details</button></div>
     </form>
   </section>

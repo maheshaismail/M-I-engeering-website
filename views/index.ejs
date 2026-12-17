@@ -8,7 +8,8 @@
   <div class="container hero__inner">
     <div class="hero__copy" data-hero-fade>
       <p class="hero__pill"><i>VI</i> Class VI Civil &amp; Building Contractor &middot; CRB registered</p>
-      <h1 class="hero__title" id="hero-title"><span class="word"><span>Engineering</span></span> <span class="word"><span>Trust,</span></span> <span class="word"><span>Delivering</span></span> <span class="word"><span><em>Excellence</em></span></span></h1>
+      <h1 class="hero__title" id="hero-title"><% cfg.heroWords.forEach(function (w, i) { %><span class="word"><span><% if (i === cfg.heroWords.length - 1) { %><em><%= w %></em><% } else { %><%= w %><% } %></span></span> <% }) %></h1>
+      <p class="hero__tagline"><%= cfg.hero_tagline %></p>
       <p class="hero__lead"><%= cfg.hero_lede %></p>
       <div class="hero__actions">
         <a class="btn btn--primary btn--lg" href="/contact">Request a Quote <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
@@ -42,13 +43,30 @@
 <section class="section--dark stats" aria-label="At a glance">
   <div class="container">
     <div class="stats__grid">
-      <div class="stat reveal"><span class="stat__num">VI</span><span class="stat__label">CRB contractor class</span></div>
-      <div class="stat reveal" data-delay="1"><span class="stat__num" data-count="7">7</span><span class="stat__label">Featured projects</span></div>
-      <div class="stat reveal" data-delay="2"><span class="stat__num" data-count="3">3</span><span class="stat__label">Service divisions</span></div>
-      <div class="stat reveal" data-delay="3"><span class="stat__num" data-count="6">6</span><span class="stat__label">Core values we work by</span></div>
+      <% cfg.stats.forEach(function (st, i) { %>
+      <div class="stat reveal"<% if (i) { %> data-delay="<%= i %>"<% } %>><span class="stat__num"<% if (/^\d+$/.test(st.num)) { %> data-count="<%= st.num %>"<% } %>><%= st.num %></span><span class="stat__label"><%= st.label %></span></div>
+      <% }) %>
     </div>
   </div>
 </section>
+
+<!-- ================= CREDENTIALS ================= -->
+<% if (cfg.credentialsList.length) { %>
+<section class="credentials" aria-labelledby="cred-heading">
+  <div class="container credentials__inner">
+    <div class="reveal reveal--left">
+      <p class="eyebrow">Registered and accountable</p>
+      <h2 class="section-title" id="cred-heading">Credentials you can check.</h2>
+      <a class="text-link" href="/docs/M-I-Dynamic-Company-Profile-2026.pdf#page=12" target="_blank" rel="noopener">See the registration certificates <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <ul class="credentials__list">
+      <% cfg.credentialsList.forEach(function (c, i) { %>
+      <li class="cred reveal"<% if (i) { %> data-delay="<%= Math.min(i, 4) %>"<% } %>><span class="cred__icon"><%- include('partials/icon', { name: 'shield' }) %></span><div><h3><%= c.title %></h3><% if (c.detail) { %><p><%= c.detail %></p><% } %></div></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+<% } %>
 
 <!-- ================= ABOUT ================= -->
 <section class="section section--white">
@@ -114,6 +132,24 @@
       </div>
     </div>
     <div class="reveal section-cta"><a class="text-link" href="/services">See all services <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section section--white" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">How we work</p>
+      <h2 class="section-title" id="process-heading">From first call to handover.</h2>
+      <p class="section-lede">A clear sequence, so you know what happens next at every stage.</p>
+    </div>
+    <ol class="how-steps">
+      <li class="reveal" data-delay="1"><h3>Consult</h3><p>We review your drawings, site and budget, and agree the scope with you.</p></li>
+      <li class="reveal" data-delay="2"><h3>Quote</h3><p>You receive a written quotation for the agreed scope.</p></li>
+      <li class="reveal" data-delay="3"><h3>Contract</h3><p>Scope, programme and terms are agreed in writing before work starts.</p></li>
+      <li class="reveal" data-delay="4"><h3>Build</h3><p>Skilled teams and our equipment deliver the works, with safety and quality controls on site.</p></li>
+      <li class="reveal" data-delay="5"><h3>Handover</h3><p>We inspect with you, complete any remaining items and hand over the finished works.</p></li>
+    </ol>
   </div>
 </section>
 

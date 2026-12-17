@@ -1,14 +1,14 @@
-<%- include('partials/head', { title: 'Construction Equipment | M & I Dynamic Engineering', description: 'Modern construction equipment for safe and efficient delivery: telehandler, hoist, backhoe, excavator and compactors.' }) %>
+<%- include('partials/head', { title: 'Construction Equipment | M & I Dynamic Engineering', description: 'Modern construction equipment for safe and efficient delivery: mobile and hydra cranes, concrete mixer, excavator, backhoe, grader and compactors.' }) %>
 <%- include('partials/nav') %>
 <%
   const items = [
-    { icon: 'telehandler', name: 'Telehandler', tag: 'Lifting' },
-    { icon: 'hoist', name: 'Hoist', tag: 'Lifting' },
-    { icon: 'drill', name: 'Electric hand drill', tag: 'Power tool' },
-    { icon: 'compactor', name: 'Manual hand compactor', tag: 'Compaction' },
-    { icon: 'backhoe', name: 'Backhoe', tag: 'Earthmoving' },
-    { icon: 'roller', name: 'Smooth wheel compactor', tag: 'Compaction' },
-    { icon: 'excavator', name: 'Excavator', tag: 'Earthmoving' }
+    { img: 'mobile-crane', name: 'Mobile crane', tag: 'Lifting' },
+    { img: 'hydra-crane', name: 'Hydra crane', tag: 'Lifting' },
+    { img: 'concrete-mixer', name: 'Concrete mixer', tag: 'Concrete' },
+    { img: 'excavator', name: 'Excavator', tag: 'Earthmoving' },
+    { img: 'backhoe-loader', name: 'Backhoe', tag: 'Earthmoving' },
+    { img: 'grader', name: 'Grader', tag: 'Earthmoving' },
+    { img: 'smooth-wheel-compactor', name: 'Smooth wheel compactor', tag: 'Compaction' }
   ];
 %>
 
@@ -20,8 +20,8 @@
     <div class="equip-grid equalize">
       <% items.forEach((it, i) => { %>
       <div class="reveal" data-delay="<%= (i % 4) + 1 %>">
-        <article class="equip-card tilt" data-tilt="9">
-          <div class="equip-card__icon"><%- include('partials/icon', { name: it.icon }) %></div>
+        <article class="equip-card equip-card--photo tilt" data-tilt="6">
+          <div class="equip-card__photo"><img src="/images/equipment/<%= it.img %>.jpg" alt="<%= it.name %> on one of our sites" loading="<%= i < 4 ? 'eager' : 'lazy' %>" decoding="async"></div>
           <h3><%= it.name %><small><%= it.tag %></small></h3>
         </article>
       </div>

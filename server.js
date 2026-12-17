@@ -167,6 +167,13 @@ app.get('/services', (req, res) => res.render('services', { services: content.se
 app.get('/team', (req, res) => res.render('team', { people: content.team() }));
 app.get('/equipment', (req, res) => res.render('equipment'));
 app.get('/projects', (req, res) => res.render('projects', { projects: content.projects() }));
+app.get('/projects/:slug', (req, res, next) => {
+  const all = content.projects(), i = all.findIndex(p => p.slug === req.params.slug);
+  if (i < 0) return next();
+  const p = all[i];
+  res.locals.ogImage = res.locals.baseUrl + (p.images[0] ? p.images[0].src : '/images/og-image.jpg');
+  res.render('project', { p, prev: all[(i + all.length - 1) % all.length], next: all[(i + 1) % all.length], total: all.length });
+});
 app.get('/contact', (req, res) => res.render('contact'));
 app.get('/careers', (req, res) => res.render('careers'));
 app.get('/tender', (req, res) => res.render('tender'));

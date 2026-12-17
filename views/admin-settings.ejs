@@ -15,7 +15,26 @@
     </section>
     <section class="admin-section">
       <h3>Home page</h3>
+      <div class="form-grid">
+        <div class="form-field"><label for="f-hero_title">Main headline</label><input class="form-control" id="f-hero_title" name="hero_title" value="<%= s.hero_title %>"><p class="admin-hint">The last word is highlighted.</p></div>
+        <div class="form-field"><label for="f-hero_tagline">Tagline under the headline</label><input class="form-control" id="f-hero_tagline" name="hero_tagline" value="<%= s.hero_tagline %>"></div>
+      </div>
       <div class="form-grid"><div class="form-field"><label for="f-hero_lede">Intro text under the main headline</label><textarea class="form-control" id="f-hero_lede" name="hero_lede"><%= s.hero_lede %></textarea></div></div>
+    </section>
+    <section class="admin-section">
+      <h3>Figures strip (home page)</h3>
+      <p class="admin-hint">Four short facts under the main banner. Use real figures only. A number made of digits counts up when the page loads.</p>
+      <div class="admin-grid2">
+      <% [1, 2, 3, 4].forEach(function (n) { %>
+        <div class="form-field"><label for="f-stat<%= n %>_num">Figure <%= n %>: number or short text</label><input class="form-control" id="f-stat<%= n %>_num" name="stat<%= n %>_num" maxlength="12" value="<%= s['stat' + n + '_num'] %>"></div>
+        <div class="form-field"><label for="f-stat<%= n %>_label">Figure <%= n %>: label</label><input class="form-control" id="f-stat<%= n %>_label" name="stat<%= n %>_label" maxlength="60" value="<%= s['stat' + n + '_label'] %>"></div>
+      <% }) %>
+      </div>
+    </section>
+    <section class="admin-section">
+      <h3>Credentials (home page)</h3>
+      <p class="admin-hint">One per line, written as: Title | short detail. Leave empty to hide the section. Do not put certificate numbers here unless the client agrees to publish them.</p>
+      <div class="form-grid"><div class="form-field"><label for="f-credentials">Credentials</label><textarea class="form-control" id="f-credentials" name="credentials" rows="5"><%= s.credentials %></textarea></div></div>
     </section>
     <section class="admin-section">
       <h3>About page</h3>

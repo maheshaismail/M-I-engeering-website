@@ -2,7 +2,7 @@
   <div class="page-hero__scene" data-scene="mini" aria-hidden="true"></div>
   <div class="container">
     <div class="page-hero__inner">
-      <ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page"><%= crumb %></li></ol>
+      <ol class="crumbs"><li><a href="/">Home</a></li><% if (locals.crumbParent) { %><li><a href="<%= crumbParent[1] %>"><%= crumbParent[0] %></a></li><% } %><li aria-current="page"><%= crumb %></li></ol>
       <p class="eyebrow"><%= eyebrow %></p>
       <h1><%= heading %></h1>
       <p class="lead"><%= lead %></p>
