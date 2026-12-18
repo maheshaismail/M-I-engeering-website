@@ -1,0 +1,76 @@
+<%
+  const wa = 'https://wa.me/' + cfg.whatsappDigits + '?text=';
+  const waMsg = (t) => wa + encodeURIComponent(t);
+  const stages = [
+    { n: '01', title: 'Consult', lead: 'We listen first.',
+      what: 'We discuss your project, visit or review the site, and look at any drawings or a bill of quantities you already have. We agree the scope with you.',
+      need: ['A short description of the work', 'Site location', 'Drawings, photos or a bill of quantities, if you have them'],
+      reach: [['call'], ['wa', 'Hello M & I Dynamic, I would like to discuss a project.'], ['link', '/contact', 'Send a message']] },
+    { n: '02', title: 'Quote', lead: 'A written price for the agreed scope.',
+      what: 'We prepare a written quotation for the scope we agreed. Questions about the quotation are welcome before you decide.',
+      need: ['Confirmation of the scope', 'Your expected timeline and budget, if you wish to share them'],
+      reach: [['link', '/contact', 'Request a Quote'], ['mail', 'Quotation request'], ['wa', 'Hello M & I Dynamic, I am waiting for my quotation. Can we talk?']] },
+    { n: '03', title: 'Contract', lead: 'Everything agreed in writing.',
+      what: 'Scope, programme and terms are agreed in writing before work starts. You can visit our office to go through the details with us.',
+      need: ['Your decision to proceed', 'Authorised signatories and the documents you require from us'],
+      reach: [['call'], ['mail', 'Contract discussion'], ['link', '/about#company-profile', 'See our company profile']] },
+    { n: '04', title: 'Build', lead: 'Skilled teams, our equipment, controls on site.',
+      what: 'Our teams and equipment carry out the works, with safety and quality controls on site. We agree with you how you want to receive progress updates when the contract is signed.',
+      need: ['Access to the site', 'A contact person who can take decisions during the works'],
+      reach: [['call'], ['wa', 'Hello M & I Dynamic, I have a question about progress on site.']] },
+    { n: '05', title: 'Handover', lead: 'Inspected together, then handed over.',
+      what: 'We inspect the works with you, complete any remaining items and hand over the finished works.',
+      need: ['Your inspection and feedback', 'Confirmation when remaining items are complete'],
+      reach: [['call'], ['mail', 'Handover'], ['wa', 'Hello M & I Dynamic, I would like to arrange a handover inspection.']] }
+  ];
+%>
+<%- include('partials/head', { title: 'How We Work | Consult to Handover | M & I Dynamic Engineering', description: 'How a project runs with M & I Dynamic Engineering in Tanzania: consult, quote, contract, build and handover, with the best way to reach us at each stage.' }) %>
+<%- include('partials/nav') %>
+
+<main id="main">
+<%- include('partials/page-hero', { crumb: 'How we work', eyebrow: 'From first call to handover', heading: 'How we work', lead: 'Five clear stages, and the best way to reach us at each one.', fade: 'page-hero--light-fade' }) %>
+
+<section class="section section--white">
+  <div class="container">
+    <ol class="stages">
+      <% stages.forEach(function (st, i) { %>
+      <li class="stage reveal" id="stage-<%= i + 1 %>"<% if (i) { %> data-delay="1"<% } %>>
+        <div class="stage__marker" aria-hidden="true"><span><%= st.n %></span></div>
+        <div class="stage__card">
+          <header class="stage__head"><h2><%= st.title %></h2><p><%= st.lead %></p></header>
+          <div class="stage__cols">
+            <div><h3>What happens</h3><p><%= st.what %></p></div>
+            <div><h3>What we need from you</h3><ul class="checks"><% st.need.forEach(function (x) { %><li><%- include('partials/icon', { name: 'check' }) %><%= x %></li><% }) %></ul></div>
+          </div>
+          <div class="stage__reach">
+            <h3>Reach us at this stage</h3>
+            <div class="stage__actions">
+              <% st.reach.forEach(function (r) { %>
+                <% if (r[0] === 'call') { %><a class="btn btn--outline" href="tel:<%= cfg.phoneTel %>">Call <%= cfg.phone %></a>
+                <% } else if (r[0] === 'wa') { %><a class="btn btn--wa" href="<%= waMsg(r[1]) %>" target="_blank" rel="noopener">WhatsApp us</a>
+                <% } else if (r[0] === 'mail') { %><a class="btn btn--outline" href="mailto:<%= cfg.email %>?subject=<%= encodeURIComponent(r[1]) %>">Email us</a>
+                <% } else { %><a class="btn <%= i === 1 ? 'btn--primary' : 'btn--outline' %>" href="<%= r[1] %>"><%= r[2] %></a><% } %>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      </li>
+      <% }) %>
+    </ol>
+
+    <aside class="stage-tender reveal">
+      <div><h2>Submitting a tender?</h2><p>Send your project details and documents straight to our team for review.</p></div>
+      <a class="btn btn--dark" href="/tender">Open Tender Submission <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
+    </aside>
+  </div>
+</section>
+
+<section class="contact-band">
+  <div class="container contact-band__inner">
+    <div class="reveal"><h2>Ready for stage one?</h2><p><%= cfg.address %> &middot; <%- include('partials/phone') %></p></div>
+    <div class="contact-band__actions reveal" data-delay="2"><a class="btn btn--primary btn--lg" href="/contact">Request a Quote <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</section>
+</main>
+
+<%- include('partials/footer') %>

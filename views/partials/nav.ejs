@@ -5,6 +5,7 @@
     { href: '/about', label: 'About' },
     { href: '/services', label: 'Services' },
     { href: '/projects', label: 'Projects' },
+    { href: '/how-we-work', label: 'How we work' },
     { href: '/equipment', label: 'Equipment', mobileOnly: true },
     { href: '/team', label: 'Team' },
     { href: '/careers', label: 'Careers' },
@@ -25,6 +26,10 @@
           <li<% if (l.mobileOnly) { %> class="nav__only-mobile"<% } %>><a class="nav__link<%= here === l.href ? ' is-active' : '' %>" href="<%= l.href %>"<%- here === l.href ? ' aria-current="page"' : '' %>><%= l.label %></a></li>
         <% }) %>
       </ul>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="<%= locals.langUrl ? langUrl('en') : '?lang=en' %>" hreflang="en" lang="en" title="English" class="<%= (locals.lang || 'en') === 'en' ? 'is-on' : '' %>"<%- (locals.lang || 'en') === 'en' ? ' aria-current="true"' : '' %>>EN</a>
+        <a href="<%= locals.langUrl ? langUrl('sw') : '?lang=sw' %>" hreflang="sw" lang="sw" title="Kiswahili" class="<%= locals.lang === 'sw' ? 'is-on' : '' %>"<%- locals.lang === 'sw' ? ' aria-current="true"' : '' %>>SW</a>
+      </div>
       <div class="nav__cta"><a class="btn btn--primary" href="/contact">Request a Quote <span class="btn__arrow" aria-hidden="true">&rarr;</span></a></div>
     </div>
   </div>

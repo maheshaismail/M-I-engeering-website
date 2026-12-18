@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="<%= locals.lang || 'en' %>">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,15 +8,18 @@
   <meta property="og:title" content="<%= title || 'M & I Dynamic Engineering Ltd' %>" />
   <meta property="og:description" content="<%= locals.description || 'Civil and building construction across Tanzania. Engineering trust, delivering excellence.' %>" />
   <meta name="robots" content="<%= (locals.bodyClass || '').includes('admin') ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1' %>" />
-  <% if (locals.canonical) { %><link rel="canonical" href="<%= canonical %>" />
-  <meta property="og:url" content="<%= canonical %>" />
+  <% if (locals.canonical) { const sw = locals.lang === 'sw'; %><link rel="canonical" href="<%= canonical %><%= sw ? '?lang=sw' : '' %>" />
+  <link rel="alternate" hreflang="en" href="<%= canonical %>" />
+  <link rel="alternate" hreflang="sw" href="<%= canonical %>?lang=sw" />
+  <link rel="alternate" hreflang="x-default" href="<%= canonical %>" />
+  <meta property="og:url" content="<%= canonical %><%= sw ? '?lang=sw' : '' %>" />
   <meta property="og:image" content="<%= ogImage %>" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="M & I Dynamic Engineering Ltd construction team on site in Tanzania" />
   <meta name="twitter:image" content="<%= ogImage %>" /><% } %>
   <meta property="og:site_name" content="M & I Dynamic Engineering Ltd" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content="<%= locals.lang === 'sw' ? 'sw_TZ' : 'en_US' %>" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="<%= title || 'M & I Dynamic Engineering Ltd' %>" />
   <meta property="og:type" content="website" />

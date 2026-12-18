@@ -168,6 +168,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   /* ---------- forms (same endpoints as before) ---------- */
+  const SW = document.documentElement.lang === 'sw';
+  const T = (en, sw) => (SW ? sw : en);
   const handleForm = (form, { url, json, success }) => {
     if (!form) return;
     const status = form.querySelector('.form-status');
@@ -180,17 +182,17 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      say('Sending…');
+      say(T('Sending…', 'Inatuma…'));
       if (button) button.disabled = true;
       try {
         const body = json ? JSON.stringify(Object.fromEntries(new FormData(form).entries())) : new FormData(form);
         const res = await fetch(url, { method: 'POST', headers: json ? { 'Content-Type': 'application/json' } : undefined, body });
         const data = await res.json().catch(() => ({}));
-        if (!data.success) throw new Error(data.error || 'Submission failed. Please try again.');
+        if (!data.success) throw new Error(data.error || T('Submission failed. Please try again.', 'Imeshindwa kutuma. Tafadhali jaribu tena.'));
         say(data.emailSent === false ? success.saved : success.sent, 'ok');
         form.reset();
       } catch (err) {
-        say(err.message || 'Submission failed. Please try again.', 'error');
+        say(err.message || T('Submission failed. Please try again.', 'Imeshindwa kutuma. Tafadhali jaribu tena.'), 'error');
       } finally {
         if (button) button.disabled = false;
       }
@@ -200,19 +202,19 @@ document.addEventListener('DOMContentLoaded', () => {
   handleForm(document.getElementById('inquiryForm'), {
     url: '/api/inquiry', json: true,
     success: {
-      sent: 'Inquiry submitted. We will contact you shortly.',
-      saved: 'Inquiry saved. Our team will contact you shortly.'
+      sent: T('Inquiry submitted. We will contact you shortly.', 'Ombi lako limetumwa. Tutawasiliana nawe hivi karibuni.'),
+      saved: T('Inquiry saved. Our team will contact you shortly.', 'Ombi lako limehifadhiwa. Timu yetu itawasiliana nawe hivi karibuni.')
     }
   });
   handleForm(document.getElementById('careerForm'), {
     url: '/api/careers',
-    success: { sent: 'Application submitted. Thank you.', saved: 'Application saved. Thank you.' }
+    success: { sent: T('Application submitted. Thank you.', 'Maombi yametumwa. Asante.'), saved: T('Application saved. Thank you.', 'Maombi yamehifadhiwa. Asante.') }
   });
   handleForm(document.getElementById('tenderForm'), {
     url: '/api/tender',
     success: {
-      sent: 'Tender submitted successfully. Our team will review it shortly.',
-      saved: 'Tender saved, but email notification could not be sent. Our team can still access it.'
+      sent: T('Tender submitted successfully. Our team will review it shortly.', 'Zabuni imetumwa kikamilifu. Timu yetu itaipitia hivi karibuni.'),
+      saved: T('Tender saved, but email notification could not be sent. Our team can still access it.', 'Zabuni imehifadhiwa, lakini arifa ya barua pepe haikutumwa. Timu yetu bado inaweza kuiona.')
     }
   });
 });

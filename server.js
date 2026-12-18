@@ -161,7 +161,12 @@ function sanitize(input){
 }
 
 // Routes - frontend pages
-app.get('/', (req, res) => res.render('index', { site: { name: 'M & I Dynamic Engineering Ltd' }, projectNames: content.projectNames() }));
+app.use(require('./lib/i18n').middleware);
+app.get('/', (req, res) => res.render('index', {
+  site: { name: 'M & I Dynamic Engineering Ltd' }, projectNames: content.projectNames(),
+  featured: content.projects().filter(p => p.images.length).slice(0, 3)
+}));
+app.get('/how-we-work', (req, res) => res.render('how-we-work'));
 app.get('/about', (req, res) => res.render('about'));
 app.get('/services', (req, res) => res.render('services', { services: content.services() }));
 app.get('/team', (req, res) => res.render('team', { people: content.team() }));
