@@ -10,7 +10,7 @@
       <% projects.forEach(function (p, i) { if (!p.images.length) return; %>
       <div class="reveal" data-delay="<%= (i % 3) + 1 %>">
         <a class="pcard tilt" data-tilt="5" href="<%= p.url %>">
-          <span class="pcard__media"><img src="<%= p.images[0].src %>" alt="<%= p.images[0].alt || p.name %>" loading="<%= i < 3 ? 'eager' : 'lazy' %>" decoding="async"><% if (p.tag) { %><span class="pcard__tag"><%= p.tag %></span><% } %></span>
+          <span class="pcard__media"><img src="<%= p.images[0].src %>" alt="<%= p.images[0].alt || p.name %>" loading="<%= i < 3 ? 'eager' : 'lazy' %>" decoding="async"><span class="pcard__logo" aria-hidden="true"><img src="/images/logo.png" alt="" width="119" height="40" loading="lazy" decoding="async"></span></span>
           <span class="pcard__body">
             <h2><%= p.name %></h2>
             <span class="pcard__meta"><%= [p.client !== p.name ? p.client : '', p.place].filter(Boolean).join(' · ') %></span>

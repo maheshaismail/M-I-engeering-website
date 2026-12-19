@@ -2,7 +2,7 @@
 <%- include('partials/nav') %>
 
 <main id="main">
-<%- include('partials/page-hero', { crumb: p.name, crumbParent: ['Projects', '/projects'], eyebrow: [p.tag, p.place].filter(Boolean).join(' · '), heading: p.name, lead: p.summary }) %>
+<%- include('partials/page-hero', { crumb: p.name, crumbParent: ['Projects', '/projects'], eyebrow: p.place || '', heading: p.name, lead: p.summary }) %>
 
 <section class="section section--white">
   <div class="container">
@@ -12,7 +12,6 @@
         <dl>
           <% if (p.client) { %><div><dt>Client</dt><dd><%= p.client %></dd></div><% } %>
           <% if (p.place) { %><div><dt>Location</dt><dd><%= p.place %></dd></div><% } %>
-          <% if (p.tag) { %><div><dt>Type</dt><dd><%= p.tag %></dd></div><% } %>
           <% if (p.year) { %><div><dt>Period</dt><dd><%= p.year %></dd></div><% } %>
           <div><dt>Contractor</dt><dd>M &amp; I Dynamic Engineering Ltd</dd></div>
         </dl>
